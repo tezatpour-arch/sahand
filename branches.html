@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مراکز ما - مرکز تصویربرداری سهند</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <style>
+        .branches-page {
+            padding: 40px 0 80px;
+            background: var(--bg-light);
+        }
+
+        .branches-page .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .branches-page .section-header h2 {
+            font-size: 32px;
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            max-width: 1280px;
+            margin: 0 auto 40px;
+            padding: 0 24px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 15px;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* ===== BRANCHES GRID ===== */
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .branch-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .branch-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .branch-card-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: rgba(255,255,255,0.2);
+            position: relative;
+        }
+
+        .branch-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .branch-card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent-cyan);
+            color: white;
+            padding: 4px 14px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .branch-card-badge.gold {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        .branch-card-body {
+            padding: 24px;
+        }
+
+        .branch-card-body h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .branch-card-body .address {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .branch-card-body .address i {
+            color: var(--accent-cyan);
+            margin-top: 4px;
+        }
+
+        .branch-card-body .contact {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: var(--text-gray);
+            flex-wrap: wrap;
+        }
+
+        .branch-card-body .contact span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .branch-card-body .contact i {
+            color: var(--accent-cyan);
+        }
+
+        .branch-card-body .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .branch-card-body .services .tag {
+            padding: 2px 12px;
+            background: rgba(0, 180, 216, 0.08);
+            color: var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .branch-card-body .services .tag.gold {
+            background: rgba(212, 168, 83, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .branch-card-body .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .branch-card-body .actions .btn-small {
+            padding: 8px 20px;
+            font-size: 13px;
+        }
+
+        .branch-card-body .actions .btn-outline {
+            padding: 8px 20px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Vazirmatn', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            background: transparent;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .branch-card-body .actions .btn-outline:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* ===== NO RESULTS ===== */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 48px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .no-results h3 {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .no-results p {
+            color: var(--text-gray);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .filter-bar {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .filter-group {
+                min-width: 100%;
+            }
+            
+            .filter-actions {
+                width: 100%;
+            }
+            
+            .filter-actions .btn-primary,
+            .filter-actions .btn-secondary {
+                flex: 1;
+                justify-content: center;
+            }
+            
+            .branches-grid {
+                grid-template-columns: 1fr;
+                padding: 0 16px;
+            }
+            
+            .branch-card-body .actions {
+                flex-direction: column;
+            }
+            
+            .branch-card-body .actions .btn-small,
+            .branch-card-body .actions .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">سهند</div>
+                <div class="logo-text">
+                    مرکز تصویربرداری سهند
+                    <span>پیشرو در تصویربرداری پزشکی</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="equipment.html">دستگاه‌ها</a></li>
+                <li><a href="branches.html" class="active">مراکز</a></li>
+                <li><a href="services.html">خدمات</a></li>
+                <li><a href="radio-pharmacy.html" class="radio-link">⚛️ رادیودارو</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+                <li><a href="portal.html">پورتال بیماران</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="appointment.html" class="btn-appointment">
+                    <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== PAGE HERO ===== -->
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <h1>مراکز تصویربرداری سهند</h1>
+                <p>۷ شعبه فعال در سراسر کشور، همیشه در دسترس شما</p>
+            </div>
+        </section>
+
+        <!-- ===== BRANCHES ===== -->
+        <section class="branches-page">
+            <!-- Filter Bar -->
+            <div class="filter-bar" id="filterBar">
+                <div class="filter-group">
+                    <label>شهر</label>
+                    <select id="cityFilter">
+                        <option value="all">همه شهرها</option>
+                        <option value="tehran">تهران</option>
+                        <option value="isfahan">اصفهان</option>
+                        <option value="shiraz">شیراز</option>
+                        <option value="mashhad">مشهد</option>
+                        <option value="tabriz">تبریز</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>خدمت</label>
+                    <select id="serviceFilter">
+                        <option value="all">همه خدمات</option>
+                        <option value="ct-angio">CT Angio</option>
+                        <option value="mri">MRI</option>
+                        <option value="ct">CT اسکن</option>
+                        <option value="ultrasound">سونوگرافی</option>
+                        <option value="mammography">ماموگرافی</option>
+                        <option value="radio">⚛️ رادیودارو</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn-primary" id="applyFilter">
+                        <i class="fas fa-filter"></i> اعمال فیلتر
+                    </button>
+                    <button class="btn-secondary" id="resetFilter">
+                        <i class="fas fa-undo"></i> بازنشانی
+                    </button>
+                </div>
+            </div>
+
+            <!-- Branches Grid -->
+            <div class="branches-grid" id="branchesGrid">
+                <!-- Branch 1 -->
+                <div class="branch-card" data-city="tehran" data-services="ct-angio,mri,ct,ultrasound,mammography,radio">
+                    <div class="branch-card-image">
+                        <img src="assets/images/branches/branch-central.jpg" alt="شعبه مرکزی تهران" />
+                        <span class="branch-card-badge gold">⭐ مرکزی</span>
+                    </div>
+                    <div class="branch-card-body">
+                        <h3>شعبه مرکزی</h3>
+                        <div class="address">
+                            <i class="fas fa-location-dot"></i>
+                            تهران، خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۱۲۳۴
+                        </div>
+                        <div class="contact">
+                            <span><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</span>
+                            <span><i class="fas fa-clock"></i> ۸:۰۰ - ۲۰:۰۰</span>
+                        </div>
+                        <div class="services">
+                            <span class="tag gold">CT Angio</span>
+                            <span class="tag">MRI 3T</span>
+                            <span class="tag">CT 320</span>
+                            <span class="tag">سونوگرافی</span>
+                            <span class="tag gold">⚛️ رادیودارو</span>
+                        </div>
+                        <div class="actions">
+                            <a href="appointment.html" class="btn-small">
+                                <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                            </a>
+                            <a href="#" class="btn-outline">
+                                <i class="fas fa-route"></i> مسیر
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 2 -->
+                <div class="branch-card" data-city="tehran" data-services="mri,ultrasound,mammography">
+                    <div class="branch-card-image">
+                        <img src="assets/images/branches/branch-west.jpg" alt="شعبه غرب تهران" />
+                        <span class="branch-card-badge">غرب</span>
+                    </div>
+                    <div class="branch-card-body">
+                        <h3>شعبه غرب</h3>
+                        <div class="address">
+                            <i class="fas fa-location-dot"></i>
+                            تهران، سعادت‌آباد، خیابان سرو غربی، پلاک ۴۵
+                        </div>
+                        <div class="contact">
+                            <span><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۶۶</span>
+                            <span><i class="fas fa-clock"></i> ۸:۰۰ - ۲۰:۰۰</span>
+                        </div>
+                        <div class="services">
+                            <span class="tag">MRI 1.5T</span>
+                            <span class="tag">سونوگرافی</span>
+                            <span class="tag">ماموگرافی</span>
+                        </div>
+                        <div class="actions">
+                            <a href="appointment.html" class="btn-small">
+                                <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                            </a>
+                            <a href="#" class="btn-outline">
+                                <i class="fas fa-route"></i> مسیر
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 3 -->
+                <div class="branch-card" data-city="tehran" data-services="ct-angio,mri,ct">
+                    <div class="branch-card-image">
+                        <img src="assets/images/branches/branch-north.jpg" alt="شعبه شمال تهران" />
+                        <span class="branch-card-badge">شمال</span>
+                    </div>
+                    <div class="branch-card-body">
+                        <h3>شعبه شمال</h3>
+                        <div class="address">
+                            <i class="fas fa-location-dot"></i>
+                            تهران، تجریش، خیابان شهرداری، پلاک ۸۹
+                        </div>
+                        <div class="contact">
+                            <span><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۷۷</span>
+                            <span><i class="fas fa-clock"></i> ۸:۰۰ - ۲۰:۰۰</span>
+                        </div>
+                        <div class="services">
+                            <span class="tag gold">CT Angio</span>
+                            <span class="tag">MRI 3T</span>
+                            <span class="tag">CT 160</span>
+                        </div>
+                        <div class="actions">
+                            <a href="appointment.html" class="btn-small">
+                                <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                            </a>
+                            <a href="#" class="btn-outline">
+                                <i class="fas fa-route"></i> مسیر
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 4 -->
+                <div class="branch-card" data-city="isfahan" data-services="mri,ct,ultrasound">
+                    <div class="branch-card-image">
+                        <img src="assets/images/branches/branch-isfahan.jpg" alt="شعبه اصفهان" />
+                        <span class="branch-card-badge">اصفهان</span>
+                    </div>
+                    <div class="branch-card-body">
+                        <h3>شعبه اصفهان</h3>
+                        <div class="address">
+                            <i class="fas fa-location-dot"></i>
+                            اصفهان، خیابان چهارباغ بالا، پلاک ۴۵۶
+                        </div>
+                        <div class="contact">
+                            <span><i class="fas fa-phone"></i> ۰۳۱-۳۲۲۳۳۴۴</span>
+                            <span><i class="fas fa-clock"></i> ۸:۰۰ - ۲۰:۰۰</span>
+                        </div>
+                        <div class="services">
+                            <span class="tag">MRI 1.5T</span>
+                            <span class="tag">CT 64</span>
+                            <span class="tag">سونوگرافی</span>
+                        </div>
+                        <div class="actions">
+                            <a href="appointment.html" class="btn-small">
+                                <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                            </a>
+                            <a href="#" class="btn-outline">
+                                <i class="fas fa-route"></i> مسیر
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 5 -->
+                <div class="branch-card" data-city="shiraz" data-services="mri,ultrasound,mammography">
+                    <div class="branch-card-image">
+                        <img src="assets/images/branches/branch-shiraz.jpg" alt="شعبه شیراز" />
+                        <span class="branch-card-badge">شیراز</span>
+                    </div>
+                    <div class="branch-card-body">
+                        <h3>شعبه شیراز</h3>
+                        <div class="address">
+                            <i class="fas fa-location-dot"></i>
+                            شیراز، بلوار معالی آباد، پلاک ۲۳۴
+                        </div>
+                        <div class="contact">
+                            <span><i class="fas fa-phone"></i> ۰۷۱-۳۲۳۳۴۴۵</span>
+                            <span><i class="fas fa-clock"></i> ۸:۰۰ - ۲۰:۰۰</span>
+                        </div>
+                        <div class="services">
+                            <span class="tag">MRI 1.5T</span>
+                            <span class="tag">سونوگرافی</span>
+                            <span class="tag">ماموگرافی</span>
+                        </div>
+                        <div class="actions">
+                            <a href="appointment.html" class="btn-small">
+                                <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                            </a>
+                            <a href="#" class="btn-outline">
+                                <i class="fas fa-route"></i> مسیر
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 6 -->
+                <div class="branch-card" data-city="mashhad" data-services="mri,ct,ultrasound">
+                    <div class="branch-card-image">
+                        <img src="assets/images/branches/branch-mashhad.jpg" alt="شعبه مشهد" />
+                        <span class="branch-card-badge">مشهد</span>
+                    </div>
+                    <div class="branch-card-body">
+                        <h3>شعبه مشهد</h3>
+                        <div class="address">
+                            <i class="fas fa-location-dot"></i>
+                            مشهد، بلوار وکیل‌آباد، پلاک ۵۶۷
+                        </div>
+                        <div class="contact">
+                            <span><i class="fas fa-phone"></i> ۰۵۱-۳۲۳۳۴۴۶</span>
+                            <span><i class="fas fa-clock"></i> ۸:۰۰ - ۲۰:۰۰</span>
+                        </div>
+                        <div class="services">
+                            <span class="tag">MRI 1.5T</span>
+                            <span class="tag">CT 64</span>
+                            <span class="tag">سونوگرافی</span>
+                        </div>
+                        <div class="actions">
+                            <a href="appointment.html" class="btn-small">
+                                <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                            </a>
+                            <a href="#" class="btn-outline">
+                                <i class="fas fa-route"></i> مسیر
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch 7 -->
+                <div class="branch-card" data-city="tabriz" data-services="mri,ultrasound">
+                    <div class="branch-card-image">
+                        <img src="assets/images/branches/branch-tabriz.jpg" alt="شعبه تبریز" />
+                        <span class="branch-card-badge">تبریز</span>
+                    </div>
+                    <div class="branch-card-body">
+                        <h3>شعبه تبریز</h3>
+                        <div class="address">
+                            <i class="fas fa-location-dot"></i>
+                            تبریز، خیابان امام، پلاک ۷۸۹
+                        </div>
+                        <div class="contact">
+                            <span><i class="fas fa-phone"></i> ۰۴۱-۳۲۳۳۴۴۷</span>
+                            <span><i class="fas fa-clock"></i> ۸:۰۰ - ۲۰:۰۰</span>
+                        </div>
+                        <div class="services">
+                            <span class="tag">MRI 1.5T</span>
+                            <span class="tag">سونوگرافی</span>
+                        </div>
+                        <div class="actions">
+                            <a href="appointment.html" class="btn-small">
+                                <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                            </a>
+                            <a href="#" class="btn-outline">
+                                <i class="fas fa-route"></i> مسیر
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results" id="noResults" style="display:none;">
+                <i class="fas fa-search"></i>
+                <h3>نتیجه‌ای یافت نشد</h3>
+                <p>هیچ شعبه‌ای با فیلترهای انتخاب شده یافت نشد.</p>
+                <button class="btn-secondary" onclick="resetFilters()" style="margin-top:12px;">
+                    <i class="fas fa-undo"></i> بازنشانی فیلترها
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon">سهند</div>
+                        <div class="logo-text">
+                            مرکز تصویربرداری سهند
+                            <span>پیشرو در تصویربرداری پزشکی</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        اولین و تنها مرکز دارای CT Angio 128-Slice و تخصصی‌ترین مرکز رادیودارو در ایران
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-aparat"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">صفحه اصلی</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="equipment.html">دستگاه‌ها</a></li>
+                        <li><a href="branches.html">مراکز</a></li>
+                        <li><a href="radio-pharmacy.html">⚛️ رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="services.html#cardiology">قلب و عروق</a></li>
+                        <li><a href="services.html#neurology">مغز و اعصاب</a></li>
+                        <li><a href="services.html#musculoskeletal">اسکلتی-عضلانی</a></li>
+                        <li><a href="radio-pharmacy.html">⚛️ رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</li>
+                        <li><i class="fas fa-envelope"></i> info@sahandimaging.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۲ مرکز تخصصی تصویربرداری پزشکی سهند</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // ===== BRANCHES FILTER =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const cityFilter = document.getElementById('cityFilter');
+            const serviceFilter = document.getElementById('serviceFilter');
+            const applyBtn = document.getElementById('applyFilter');
+            const resetBtn = document.getElementById('resetFilter');
+            const cards = document.querySelectorAll('.branch-card');
+            const noResults = document.getElementById('noResults');
+
+            function filterBranches() {
+                const city = cityFilter.value;
+                const service = serviceFilter.value;
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const cardCity = card.dataset.city;
+                    const cardServices = card.dataset.services;
+                    
+                    let show = true;
+                    
+                    if (city !== 'all' && cardCity !== city) {
+                        show = false;
+                    }
+                    
+                    if (service !== 'all' && !cardServices.includes(service)) {
+                        show = false;
+                    }
+                    
+                    card.style.display = show ? 'block' : 'none';
+                    if (show) visibleCount++;
+                    
+                    // Add animation
+                    if (show) {
+                        card.style.animation = 'fadeIn 0.5s ease';
+                    }
+                });
+
+                // Show/hide no results
+                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            function resetFilters() {
+                cityFilter.value = 'all';
+                serviceFilter.value = 'all';
+                filterBranches();
+            }
+
+            applyBtn.addEventListener('click', filterBranches);
+            resetBtn.addEventListener('click', resetFilters);
+
+            // Auto-filter on change
+            cityFilter.addEventListener('change', filterBranches);
+            serviceFilter.addEventListener('change', filterBranches);
+
+            // Export reset for inline use
+            window.resetFilters = resetFilters;
+
+            // Initial filter
+            filterBranches();
+        });
+    </script>
+</body>
+</html>

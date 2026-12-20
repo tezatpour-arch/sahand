@@ -1,0 +1,447 @@
+/* ===== FORMS ===== */
+.quick-appointment {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    color: white;
+}
+
+.quick-appointment-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.quick-appointment-content h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.quick-appointment-content p {
+    opacity: 0.8;
+    margin-bottom: 24px;
+}
+
+.quick-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    margin-bottom: 4px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px 20px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.form-group select option {
+    color: var(--text-dark);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    background: rgba(255,255,255,0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.quick-form .btn-primary {
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.appointment-success {
+    text-align: center;
+    padding: 24px;
+    background: rgba(46, 213, 115, 0.1);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(46, 213, 115, 0.2);
+    margin-top: 16px;
+    animation: fadeIn 0.5s ease;
+}
+
+.appointment-success i {
+    font-size: 48px;
+    color: #2ED573;
+    margin-bottom: 12px;
+}
+
+/* ===== CONTACT FORM ===== */
+.contact-form-wrapper {
+    background: var(--bg-white);
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+}
+
+.contact-form-wrapper h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.contact-form-wrapper > p {
+    color: var(--text-gray);
+    margin-bottom: 24px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ===== TRUST BADGES ===== */
+.trust-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.trust-badge {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition);
+}
+
+.trust-badge:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.trust-badge i {
+    font-size: 32px;
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.trust-badge span {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* ===== INTEGRATION BADGE ===== */
+.integration-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    background: rgba(0, 180, 216, 0.05);
+    border: 1px solid rgba(0, 180, 216, 0.1);
+    border-radius: var(--radius-full);
+    margin-bottom: 32px;
+}
+
+.integration-badge i {
+    color: var(--accent-cyan);
+    font-size: 20px;
+}
+
+.integration-badge .status-dot {
+    width: 8px;
+    height: 8px;
+    background: #2ED573;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .quick-appointment-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .trust-badges {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-form-wrapper {
+        padding: 24px;
+    }
+    
+    .trust-badges {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .trust-badges {
+        grid-template-columns: 1fr;
+    }
+    
+    .integration-badge {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+/* ===== FORM STYLES ===== */
+.quick-appointment {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    color: white;
+}
+
+.quick-appointment-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.quick-appointment-content h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.quick-appointment-content > p {
+    opacity: 0.8;
+    margin-bottom: 24px;
+}
+
+.quick-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+    margin-bottom: 4px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px 20px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.form-group select option {
+    color: var(--text-dark);
+    background: var(--bg-white);
+}
+
+/* ===== FORM ROW (2 columns) ===== */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ===== FORM BUTTON ===== */
+.quick-form .btn-primary {
+    justify-content: center;
+    margin-top: 8px;
+    width: 100%;
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+/* ===== SUCCESS MESSAGE ===== */
+.appointment-success {
+    text-align: center;
+    padding: 32px 24px;
+    background: rgba(46, 213, 115, 0.1);
+    border-radius: var(--radius-lg);
+    border: 2px solid rgba(46, 213, 115, 0.2);
+    margin-top: 16px;
+    animation: fadeIn 0.5s ease;
+}
+
+.appointment-success i {
+    font-size: 56px;
+    color: #2ED573;
+    margin-bottom: 12px;
+}
+
+.appointment-success h3 {
+    font-size: 22px;
+    margin-bottom: 4px;
+    color: white;
+}
+
+.appointment-success p {
+    opacity: 0.8;
+    font-size: 15px;
+}
+
+.appointment-success .code {
+    display: inline-block;
+    padding: 8px 24px;
+    background: rgba(255,255,255,0.1);
+    border-radius: var(--radius-md);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 8px 0;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+}
+
+/* ===== TRUST BADGES ===== */
+.trust-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.trust-badge {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition);
+}
+
+.trust-badge:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-4px);
+}
+
+.trust-badge i {
+    font-size: 32px;
+    color: var(--accent-gold);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.trust-badge span {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .quick-appointment-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .trust-badges {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .quick-appointment-content h2 {
+        font-size: 28px;
+    }
+    
+    .trust-badges {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .trust-badge {
+        padding: 16px;
+    }
+    
+    .trust-badge i {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .trust-badges {
+        grid-template-columns: 1fr;
+    }
+    
+    .trust-badge[style*="grid-column"] {
+        grid-column: 1 !important;
+    }
+    
+    .quick-appointment {
+        padding: 40px 0;
+    }
+}

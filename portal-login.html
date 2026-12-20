@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ورود به پورتال - مرکز تصویربرداری سهند</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <style>
+        .auth-page {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            background: var(--bg-light);
+        }
+
+        .auth-box {
+            background: var(--bg-white);
+            padding: 48px 40px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-deep);
+            max-width: 440px;
+            width: 100%;
+        }
+
+        .auth-box .logo {
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .auth-box h2 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .auth-box .subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .auth-box .form-group {
+            margin-bottom: 16px;
+        }
+
+        .auth-box .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .auth-box .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .auth-box .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .auth-box .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .auth-box .form-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-gray);
+            cursor: pointer;
+        }
+
+        .auth-box .form-options a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        .auth-box .form-options a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-box .btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .auth-box .register-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .auth-box .register-link a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-box .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-error {
+            background: rgba(235, 87, 87, 0.08);
+            border: 1px solid rgba(235, 87, 87, 0.2);
+            color: #EB5757;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            display: none;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .auth-box {
+                padding: 32px 20px;
+            }
+
+            .auth-box h2 {
+                font-size: 20px;
+            }
+
+            .auth-box .form-options {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">سهند</div>
+                <div class="logo-text">
+                    مرکز تصویربرداری سهند
+                    <span>پیشرو در تصویربرداری پزشکی</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="equipment.html">دستگاه‌ها</a></li>
+                <li><a href="branches.html">مراکز</a></li>
+                <li><a href="services.html">خدمات</a></li>
+                <li><a href="radio-pharmacy.html">رادیودارو</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+                <li><a href="portal.html" class="active">پورتال بیماران</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="appointment.html" class="btn-appointment">
+                    <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-page">
+            <div class="auth-box">
+                <div class="logo" style="justify-content:center;margin-bottom:8px;">
+                    <div class="logo-icon">سهند</div>
+                </div>
+                <h2>ورود به پورتال</h2>
+                <p class="subtitle">برای مشاهده سوابق و نوبت‌های خود وارد شوید</p>
+
+                <div class="auth-error" id="authError">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="errorMessage">نام کاربری یا رمز عبور اشتباه است</span>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>نام کاربری / کد ملی</label>
+                        <input type="text" id="username" placeholder="کد ملی خود را وارد کنید" required />
+                    </div>
+                    <div class="form-group">
+                        <label>رمز عبور</label>
+                        <input type="password" id="password" placeholder="رمز عبور خود را وارد کنید" required />
+                    </div>
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox" /> مرا به خاطر بسپار
+                        </label>
+                        <a href="#">فراموشی رمز عبور؟</a>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> ورود به پورتال
+                    </button>
+                </form>
+
+                <div class="register-link">
+                    حساب کاربری ندارید؟ <a href="portal-register.html">ثبت‌نام کنید</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon">سهند</div>
+                        <div class="logo-text">
+                            مرکز تصویربرداری سهند
+                            <span>پیشرو در تصویربرداری پزشکی</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        اولین و تنها مرکز دارای CT Angio 128-Slice و تخصصی‌ترین مرکز رادیودارو در ایران
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-aparat"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">صفحه اصلی</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="equipment.html">دستگاه‌ها</a></li>
+                        <li><a href="branches.html">مراکز</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="services.html#cardiology">قلب و عروق</a></li>
+                        <li><a href="services.html#neurology">مغز و اعصاب</a></li>
+                        <li><a href="radio-pharmacy.html">رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</li>
+                        <li><i class="fas fa-envelope"></i> info@sahandimaging.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۲ مرکز تخصصی تصویربرداری پزشکی سهند</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            const errorBox = document.getElementById('authError');
+            const errorMessage = document.getElementById('errorMessage');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                // Simple validation
+                if (!username || !password) {
+                    errorMessage.textContent = 'لطفاً تمام فیلدها را پر کنید';
+                    errorBox.style.display = 'block';
+                    return;
+                }
+
+                // Show loading
+                const btn = this.querySelector('.btn-primary');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ورود...';
+                btn.disabled = true;
+
+                // Simulate login (any credentials work for demo)
+                setTimeout(() => {
+                    // Check if username is valid (at least 10 digits for demo)
+                    if (username.length >= 6) {
+                        window.location.href = 'portal.html';
+                    } else {
+                        errorMessage.textContent = 'نام کاربری یا رمز عبور اشتباه است';
+                        errorBox.style.display = 'block';
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }
+                }, 1200);
+            });
+
+            // Clear error on input
+            document.querySelectorAll('#loginForm input').forEach(input => {
+                input.addEventListener('input', () => {
+                    errorBox.style.display = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

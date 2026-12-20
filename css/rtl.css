@@ -1,0 +1,236 @@
+/* ===== RTL SPECIFIC STYLES ===== */
+
+/* ===== BASE RTL ===== */
+body {
+    direction: rtl;
+    text-align: right;
+}
+
+/* ===== FLOATS ===== */
+.float-left {
+    float: right;
+}
+
+.float-right {
+    float: left;
+}
+
+/* ===== MARGINS & PADDINGS ===== */
+.mr-16 {
+    margin-left: 16px;
+    margin-right: 0;
+}
+
+.ml-16 {
+    margin-right: 16px;
+    margin-left: 0;
+}
+
+.pr-16 {
+    padding-left: 16px;
+    padding-right: 0;
+}
+
+.pl-16 {
+    padding-right: 16px;
+    padding-left: 0;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary i,
+.btn-secondary i,
+.btn-small i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* ===== ICONS ===== */
+.fa-chevron-left {
+    transform: rotate(0deg);
+}
+
+.fa-chevron-right {
+    transform: rotate(0deg);
+}
+
+/* ===== SLIDER ===== */
+.slider-btn .fa-chevron-left {
+    transform: rotate(0deg);
+}
+
+.slider-btn .fa-chevron-right {
+    transform: rotate(0deg);
+}
+
+/* ===== CARDS ===== */
+.service-card,
+.advantage-card,
+.testimonial-card,
+.equipment-card,
+.branch-card,
+.team-card,
+.certificate-card,
+.preparation-card {
+    text-align: right;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonial-author {
+    flex-direction: row-reverse;
+}
+
+.testimonial-author .author-avatar {
+    margin-left: 12px;
+    margin-right: 0;
+}
+
+/* ===== BRANCHES ===== */
+.branch-address i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+.branch-contact span i {
+    margin-left: 6px;
+    margin-right: 0;
+}
+
+/* ===== FOOTER ===== */
+.contact-info li i {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* ===== FORM ===== */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    text-align: right;
+}
+
+/* ===== TIMELINE ===== */
+.timeline::before {
+    right: 50%;
+    left: auto;
+    transform: translateX(50%);
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    text-align: right;
+    padding-right: 40px;
+    padding-left: 0;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    text-align: left;
+    padding-left: 40px;
+    padding-right: 0;
+}
+
+/* ===== COMPARISON TABLE ===== */
+.comparison-table th,
+.comparison-table td {
+    text-align: right;
+}
+
+.comparison-table td i {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* ===== RESPONSIVE RTL ===== */
+@media (max-width: 1024px) {
+    .timeline::before {
+        right: 0;
+        left: auto;
+        transform: none;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content {
+        padding-right: 0;
+        padding-left: 0;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-content {
+        padding-left: 0;
+        padding-right: 0;
+        text-align: right;
+    }
+}
+
+@media (max-width: 768px) {
+    .testimonial-author {
+        flex-direction: row-reverse;
+    }
+    
+    .header-actions .btn-appointment i {
+        margin-left: 6px;
+        margin-right: 0;
+    }
+}
+
+/* ===== RTL SPECIFIC FIXES ===== */
+/* Fix for icon rotations */
+.fa-arrow-left {
+    transform: scaleX(-1);
+}
+
+.fa-arrow-right {
+    transform: scaleX(-1);
+}
+
+.fa-chevron-left {
+    transform: scaleX(-1);
+}
+
+.fa-chevron-right {
+    transform: scaleX(-1);
+}
+
+/* Fix for breadcrumb separators */
+.breadcrumb-separator {
+    padding: 0 8px;
+}
+
+/* Fix for dropdown menus */
+select {
+    background-position: left 12px center;
+    padding-left: 36px;
+    padding-right: 16px;
+}
+
+/* Fix for input with icons */
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 14px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.input-with-icon input {
+    padding-left: 44px;
+    padding-right: 16px;
+}
+
+/* Fix for modal close button */
+.modal-close {
+    left: 16px;
+    right: auto;
+}
+
+/* Fix for notification badges */
+.notification-badge {
+    left: -4px;
+    right: auto;
+}
+
+/* ===== DARK MODE RTL ===== */
+body.dark-mode .nav-menu a.active::after {
+    right: 16px;
+    left: 16px;
+}

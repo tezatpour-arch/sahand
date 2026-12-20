@@ -1,0 +1,598 @@
+/* ===== SERVICES QUICK CARDS ===== */
+.services-quick {
+    padding: 80px 0;
+    background: var(--bg-white);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.service-card {
+    background: var(--bg-white);
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: var(--transition);
+    position: relative;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-medium);
+}
+
+.service-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, rgba(0, 180, 216, 0.1), rgba(72, 202, 228, 0.1));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--accent-cyan);
+}
+
+.service-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.service-card p {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+.service-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0, 180, 216, 0.1);
+    color: var(--accent-cyan);
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.service-badge.gold {
+    background: rgba(212, 168, 83, 0.15);
+    color: var(--accent-gold);
+}
+
+/* ===== ADVANTAGE CARDS ===== */
+.why-sahand {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.advantage-card {
+    background: var(--bg-white);
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.advantage-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.advantage-icon {
+    font-size: 36px;
+    color: var(--accent-cyan);
+    margin-bottom: 16px;
+}
+
+.advantage-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.advantage-card p {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* ===== TESTIMONIAL CARDS ===== */
+.testimonials {
+    padding: 80px 0;
+    background: var(--bg-white);
+}
+
+.testimonials-slider {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.testimonial-card {
+    background: var(--bg-white);
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.testimonial-stars {
+    color: #F2C94C;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.testimonial-text {
+    font-size: 15px;
+    color: var(--text-gray);
+    margin-bottom: 16px;
+    line-height: 1.8;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary-light), var(--accent-cyan));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.testimonial-author strong {
+    display: block;
+    font-size: 14px;
+}
+
+.testimonial-author span {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.slider-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: var(--bg-white);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.slider-btn:hover {
+    background: var(--accent-cyan);
+    color: white;
+    border-color: var(--accent-cyan);
+}
+
+/* ===== BRANCH CARDS ===== */
+.branch-item {
+    background: var(--bg-white);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.branch-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.branch-info h4 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.branch-info p {
+    font-size: 13px;
+    color: var(--text-gray);
+    margin-bottom: 2px;
+}
+
+.branch-info p i {
+    color: var(--accent-cyan);
+    width: 18px;
+}
+
+/* ===== BRANCH CARDS GRID ===== */
+.branch-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.branch-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-deep);
+}
+
+.branch-image {
+    height: 160px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: rgba(255,255,255,0.2);
+    position: relative;
+}
+
+.branch-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent-cyan);
+    color: white;
+    padding: 4px 14px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.branch-details {
+    padding: 20px 24px;
+}
+
+.branch-details h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.branch-address {
+    font-size: 14px;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.branch-address i {
+    color: var(--accent-cyan);
+    margin-top: 4px;
+}
+
+.branch-contact {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--text-gray);
+}
+
+.branch-contact span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.branch-contact i {
+    color: var(--accent-cyan);
+}
+
+.branch-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.service-tag {
+    padding: 2px 10px;
+    background: rgba(0, 180, 216, 0.08);
+    color: var(--accent-cyan);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.branch-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ===== EQUIPMENT CARDS ===== */
+.equipment-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    position: relative;
+}
+
+.equipment-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-deep);
+}
+
+.equipment-card.featured {
+    border: 2px solid var(--accent-gold);
+    grid-column: 1 / -1;
+}
+
+.equipment-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: linear-gradient(135deg, var(--accent-gold), #F4E4C1);
+    color: var(--primary-dark);
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 1;
+}
+
+.equipment-image {
+    height: 180px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    color: rgba(255,255,255,0.2);
+}
+
+.equipment-info {
+    padding: 24px;
+}
+
+.equipment-info h3 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.equipment-model {
+    color: var(--text-gray);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.equipment-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.equipment-specs span {
+    background: var(--bg-light);
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--text-gray);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.equipment-specs span i {
+    color: var(--accent-cyan);
+}
+
+.equipment-applications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.app-tag {
+    padding: 4px 12px;
+    background: rgba(0, 180, 216, 0.08);
+    color: var(--accent-cyan);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+}
+
+.equipment-desc {
+    color: var(--text-gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ===== TEAM CARDS ===== */
+.team-card {
+    background: var(--bg-white);
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: var(--transition);
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.team-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--primary-light), var(--accent-cyan));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    font-weight: 700;
+}
+
+.team-card h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.team-role {
+    display: block;
+    font-size: 13px;
+    color: var(--accent-cyan);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.team-card p {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* ===== CERTIFICATE CARDS ===== */
+.certificate-card {
+    background: var(--bg-white);
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.certificate-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.certificate-card i {
+    font-size: 40px;
+    color: var(--accent-gold);
+    margin-bottom: 12px;
+}
+
+.certificate-card h4 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.certificate-card p {
+    color: var(--text-gray);
+    font-size: 13px;
+}
+
+/* ===== PREPARATION CARDS ===== */
+.preparation-card {
+    background: var(--bg-white);
+    padding: 32px 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    border-right: 4px solid var(--accent-cyan);
+    transition: var(--transition);
+}
+
+.preparation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.preparation-card .icon {
+    font-size: 32px;
+    color: var(--accent-cyan);
+    margin-bottom: 12px;
+}
+
+.preparation-card h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.preparation-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.preparation-card ul li {
+    padding: 4px 0;
+    color: var(--text-gray);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.preparation-card ul li i {
+    color: var(--accent-cyan);
+    font-size: 12px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .services-grid,
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .testimonials-slider {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .services-grid,
+    .advantages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .branch-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .branch-actions {
+        justify-content: center;
+    }
+}

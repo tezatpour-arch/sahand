@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تماس با ما - مرکز تصویربرداری سهند</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <style>
+        .contact-page {
+            padding: 40px 0 80px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .contact-info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-info-card {
+            padding: 24px;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: var(--transition);
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .contact-info-card i {
+            font-size: 32px;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
+        }
+
+        .contact-info-card h4 {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+        }
+
+        .contact-info-card p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .contact-info-card a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        .contact-info-card a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form-wrapper {
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-form-wrapper h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .contact-form-wrapper > p {
+            color: var(--text-gray);
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--bg-white);
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group .error-message {
+            color: #EB5757;
+            font-size: 13px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: #EB5757;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .map-section {
+            padding: 60px 0;
+            background: var(--bg-light);
+        }
+
+        .map-wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .map-container {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            min-height: 400px;
+            position: relative;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            display: block;
+        }
+
+        .working-hours {
+            margin-top: 16px;
+            background: var(--bg-white);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .working-hours h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .working-hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .working-hours-grid .day {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--bg-gray);
+            font-size: 14px;
+        }
+
+        .working-hours-grid .day .label {
+            color: var(--text-gray);
+        }
+
+        .working-hours-grid .day .time {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .working-hours-grid .day.weekend .time {
+            color: #EB5757;
+        }
+
+        @media (max-width: 1024px) {
+            .contact-grid {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                padding: 0 16px;
+            }
+            
+            .contact-info-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form-wrapper {
+                padding: 24px;
+            }
+
+            .working-hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container iframe {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-info-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== SUCCESS MESSAGE ===== */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-success i {
+            font-size: 64px;
+            color: #2ED573;
+            margin-bottom: 16px;
+        }
+
+        .form-success h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-success p {
+            color: var(--text-gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">سهند</div>
+                <div class="logo-text">
+                    مرکز تصویربرداری سهند
+                    <span>پیشرو در تصویربرداری پزشکی</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="equipment.html">دستگاه‌ها</a></li>
+                <li><a href="branches.html">مراکز</a></li>
+                <li><a href="services.html">خدمات</a></li>
+                <li><a href="radio-pharmacy.html">رادیودارو</a></li>
+                <li><a href="contact.html" class="active">تماس با ما</a></li>
+                <li><a href="portal.html">پورتال بیماران</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="appointment.html" class="btn-appointment">
+                    <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <h1>تماس با ما</h1>
+                <p>ما همیشه آماده پاسخگویی به شما هستیم</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-page">
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-cards">
+                        <div class="contact-info-card">
+                            <i class="fas fa-phone"></i>
+                            <h4>شماره تماس</h4>
+                            <p><a href="tel:02122334455">۰۲۱-۲۲۳۳۴۴۵۵</a></p>
+                            <p style="font-size:13px;color:var(--text-gray);">همه روزه ۸:۰۰ تا ۲۰:۰۰</p>
+                        </div>
+                        <div class="contact-info-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>شماره اضطراری</h4>
+                            <p><a href="tel:09121234567">۰۹۱۲-۱۲۳۴۵۶۷</a></p>
+                            <p style="font-size:13px;color:var(--text-gray);">۲۴ ساعته</p>
+                        </div>
+                        <div class="contact-info-card">
+                            <i class="fas fa-envelope"></i>
+                            <h4>ایمیل</h4>
+                            <p><a href="mailto:info@sahandimaging.com">info@sahandimaging.com</a></p>
+                            <p style="font-size:13px;color:var(--text-gray);">پاسخگویی در ۲۴ ساعت</p>
+                        </div>
+                        <div class="contact-info-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h4>آدرس</h4>
+                            <p>تهران، خیابان ولیعصر</p>
+                            <p style="font-size:13px;color:var(--text-gray);">بالاتر از میدان ونک، پلاک ۱۲۳۴</p>
+                        </div>
+                    </div>
+
+                    <div class="working-hours">
+                        <h4><i class="fas fa-clock" style="color:var(--accent-cyan);"></i> ساعات کاری</h4>
+                        <div class="working-hours-grid">
+                            <div class="day">
+                                <span class="label">شنبه تا چهارشنبه</span>
+                                <span class="time">۸:۰۰ - ۲۰:۰۰</span>
+                            </div>
+                            <div class="day">
+                                <span class="label">پنجشنبه</span>
+                                <span class="time">۸:۰۰ - ۱۴:۰۰</span>
+                            </div>
+                            <div class="day weekend">
+                                <span class="label">جمعه</span>
+                                <span class="time">تعطیل</span>
+                            </div>
+                            <div class="day">
+                                <span class="label">بیمارستان‌ها</span>
+                                <span class="time">۲۴ ساعته</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="contact-form-wrapper">
+                        <h2>ارسال پیام</h2>
+                        <p>سوالات، نظرات و پیشنهادات خود را با ما در میان بگذارید</p>
+                        
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>نام و نام خانوادگی *</label>
+                                    <input type="text" id="contactName" required placeholder="نام کامل خود را وارد کنید" />
+                                    <div class="error-message">لطفاً نام خود را وارد کنید</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>شماره تماس *</label>
+                                    <input type="tel" id="contactPhone" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" />
+                                    <div class="error-message">لطفاً شماره تماس معتبر وارد کنید</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>آدرس ایمیل</label>
+                                <input type="email" id="contactEmail" placeholder="example@email.com" />
+                            </div>
+                            <div class="form-group">
+                                <label>موضوع *</label>
+                                <select id="contactSubject" required>
+                                    <option value="">انتخاب موضوع</option>
+                                    <option value="appointment">نوبت‌دهی و رزرو</option>
+                                    <option value="services">خدمات تصویربرداری</option>
+                                    <option value="radio">خدمات رادیودارو</option>
+                                    <option value="complaint">انتقاد و پیشنهاد</option>
+                                    <option value="other">سایر موارد</option>
+                                </select>
+                                <div class="error-message">لطفاً موضوع را انتخاب کنید</div>
+                            </div>
+                            <div class="form-group">
+                                <label>پیام شما *</label>
+                                <textarea id="contactMessage" required placeholder="پیام خود را بنویسید..."></textarea>
+                                <div class="error-message">لطفاً پیام خود را وارد کنید</div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
+                                <i class="fas fa-paper-plane"></i> ارسال پیام
+                            </button>
+                            
+                            <div class="form-success">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>پیام شما با موفقیت ارسال شد!</h3>
+                                <p>به زودی با شما تماس خواهیم گرفت.</p>
+                                <p style="font-size:13px;color:var(--text-gray);">کد پیگیری: #MSG-۱۴۰۲-۰۰۴۲</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="map-wrapper">
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=51.38%2C35.70%2C51.42%2C35.72&layer=mapnik&marker=35.71%2C51.40" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon">سهند</div>
+                        <div class="logo-text">
+                            مرکز تصویربرداری سهند
+                            <span>پیشرو در تصویربرداری پزشکی</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        اولین و تنها مرکز دارای CT Angio 128-Slice و تخصصی‌ترین مرکز رادیودارو در ایران
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-aparat"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">صفحه اصلی</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="equipment.html">دستگاه‌ها</a></li>
+                        <li><a href="branches.html">مراکز</a></li>
+                        <li><a href="radio-pharmacy.html">رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="services.html#cardiology">قلب و عروق</a></li>
+                        <li><a href="services.html#neurology">مغز و اعصاب</a></li>
+                        <li><a href="services.html#musculoskeletal">اسکلتی-عضلانی</a></li>
+                        <li><a href="radio-pharmacy.html">رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</li>
+                        <li><i class="fas fa-mobile-alt"></i> ۰۹۱۲-۱۲۳۴۵۶۷</li>
+                        <li><i class="fas fa-envelope"></i> info@sahandimaging.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> تهران، ولیعصر، ونک</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۲ مرکز تخصصی تصویربرداری پزشکی سهند</p>
+                <div class="footer-trust">
+                    <span style="font-size:12px;opacity:0.5;">نماد اعتماد الکترونیکی</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate
+                let isValid = true;
+                const requiredFields = this.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    const group = field.closest('.form-group');
+                    if (!field.value.trim()) {
+                        group.classList.add('error');
+                        isValid = false;
+                    } else {
+                        group.classList.remove('error');
+                    }
+                });
+                
+                // Validate phone
+                const phone = document.getElementById('contactPhone');
+                const phoneGroup = phone.closest('.form-group');
+                if (phone.value && !/^09[0-9]{9}$/.test(phone.value)) {
+                    phoneGroup.classList.add('error');
+                    phoneGroup.querySelector('.error-message').textContent = 'شماره تماس باید با ۰۹ شروع شود';
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                // Show loading
+                const btn = this.querySelector('.btn-primary');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ارسال...';
+                btn.disabled = true;
+                
+                // Simulate send
+                setTimeout(() => {
+                    this.querySelector('.form-success').style.display = 'block';
+                    btn.style.display = 'none';
+                    
+                    // Reset form after 3 seconds
+                    setTimeout(() => {
+                        this.reset();
+                        btn.style.display = '';
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        this.querySelector('.form-success').style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

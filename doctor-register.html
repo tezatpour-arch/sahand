@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ثبت‌نام پزشکان - مرکز تصویربرداری سهند</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <style>
+        .register-page {
+            padding: 120px 0 60px;
+            background: var(--bg-light);
+            min-height: 100vh;
+        }
+
+        .register-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .register-box {
+            background: var(--bg-white);
+            padding: 40px 48px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .register-box .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .register-box .header .icon {
+            font-size: 48px;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
+        }
+
+        .register-box .header h2 {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .register-box .header p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .register-box .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .register-box .form-group {
+            margin-bottom: 16px;
+        }
+
+        .register-box .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .register-box .form-group label .required {
+            color: #EB5757;
+        }
+
+        .register-box .form-group input,
+        .register-box .form-group select,
+        .register-box .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--bg-white);
+            color: var(--text-dark);
+        }
+
+        .register-box .form-group input:focus,
+        .register-box .form-group select:focus,
+        .register-box .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.1);
+        }
+
+        .register-box .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .register-box .form-group .helper {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: 4px;
+        }
+
+        .register-box .terms {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 16px 0;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .register-box .terms a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        .register-box .terms a:hover {
+            text-decoration: underline;
+        }
+
+        .register-box .btn-primary {
+            width: 100%;
+            justify-content: center;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        .register-box .login-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .register-box .login-link a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-box .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .register-error {
+            background: rgba(235, 87, 87, 0.08);
+            border: 1px solid rgba(235, 87, 87, 0.2);
+            color: #EB5757;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .register-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .register-success i {
+            font-size: 64px;
+            color: #2ED573;
+            margin-bottom: 12px;
+        }
+
+        .register-success h3 {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .register-success p {
+            color: var(--text-gray);
+        }
+
+        @media (max-width: 768px) {
+            .register-box {
+                padding: 24px 20px;
+            }
+
+            .register-box .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .register-box .header h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">سهند</div>
+                <div class="logo-text">
+                    مرکز تصویربرداری سهند
+                    <span>پیشرو در تصویربرداری پزشکی</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="equipment.html">دستگاه‌ها</a></li>
+                <li><a href="branches.html">مراکز</a></li>
+                <li><a href="services.html">خدمات</a></li>
+                <li><a href="radio-pharmacy.html" class="radio-link">⚛️ رادیودارو</a></li>
+                <li><a href="doctors.html" class="active">👨‍⚕️ پزشکان</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+                <li><a href="portal.html">پورتال بیماران</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="appointment.html" class="btn-appointment">
+                    <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="register-page">
+            <div class="register-container">
+                <div class="register-box">
+                    <div class="header">
+                        <div class="icon">👨‍⚕️</div>
+                        <h2>ثبت‌نام پزشکان</h2>
+                        <p>عضو شوید و از امکانات پیشرفته سامانه یکپارچه سهند استفاده کنید</p>
+                    </div>
+
+                    <div class="register-error" id="registerError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="errorMessage">لطفاً تمام فیلدها را به درستی پر کنید</span>
+                    </div>
+
+                    <form id="doctorRegisterForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>نام <span class="required">*</span></label>
+                                <input type="text" id="regFirstName" placeholder="نام" required />
+                            </div>
+                            <div class="form-group">
+                                <label>نام خانوادگی <span class="required">*</span></label>
+                                <input type="text" id="regLastName" placeholder="نام خانوادگی" required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>کد نظام پزشکی <span class="required">*</span></label>
+                            <input type="text" id="regMedicalCode" placeholder="کد نظام پزشکی خود را وارد کنید" required />
+                            <div class="helper">کد ۶ رقمی روی کارت نظام پزشکی</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>تخصص <span class="required">*</span></label>
+                            <select id="regSpecialty" required>
+                                <option value="">انتخاب تخصص</option>
+                                <option>رادیولوژی عمومی</option>
+                                <option>رادیولوژی قلب و عروق</option>
+                                <option>رادیولوژی مغز و اعصاب</option>
+                                <option>طب هسته‌ای</option>
+                                <option>سونوگرافی</option>
+                                <option>MRI</option>
+                                <option>CT اسکن</option>
+                                <option>ماموگرافی</option>
+                                <option>فلوروسکوپی</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>شماره تماس <span class="required">*</span></label>
+                            <input type="tel" id="regPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>آدرس ایمیل</label>
+                            <input type="email" id="regEmail" placeholder="example@email.com" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>رمز عبور <span class="required">*</span></label>
+                            <input type="password" id="regPassword" placeholder="حداقل ۶ کاراکتر" required />
+                            <div class="helper">حداقل ۶ کاراکتر شامل حروف و اعداد</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>تکرار رمز عبور <span class="required">*</span></label>
+                            <input type="password" id="regConfirmPassword" placeholder="تکرار رمز عبور" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>توضیحات اضافی</label>
+                            <textarea id="regNotes" placeholder="سوابق تحصیلی، تجربیات و ..."></textarea>
+                        </div>
+
+                        <div class="terms">
+                            <input type="checkbox" id="termsCheck" required />
+                            <label for="termsCheck">
+                                <a href="#">قوانین و مقررات</a> سامانه را می‌پذیرم
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-user-plus"></i> ثبت‌نام
+                        </button>
+                    </form>
+
+                    <div class="register-success" id="registerSuccess">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>ثبت‌نام شما با موفقیت انجام شد!</h3>
+                        <p>کد پزشکی شما: <strong id="generatedCode">DR-۱۲۳۴</strong></p>
+                        <p style="font-size:14px;color:var(--text-gray);">رمز عبور به ایمیل شما ارسال شد.</p>
+                        <a href="doctor-login.html" class="btn-primary" style="margin-top:16px;">
+                            <i class="fas fa-sign-in-alt"></i> ورود به پورتال
+                        </a>
+                    </div>
+
+                    <div class="login-link">
+                        قبلاً ثبت‌نام کرده‌اید؟ <a href="doctor-login.html">وارد شوید</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon">سهند</div>
+                        <div class="logo-text">
+                            مرکز تصویربرداری سهند
+                            <span>پیشرو در تصویربرداری پزشکی</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">اولین و تنها مرکز دارای CT Angio 128-Slice و تخصصی‌ترین مرکز رادیودارو در ایران</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-aparat"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">صفحه اصلی</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="equipment.html">دستگاه‌ها</a></li>
+                        <li><a href="branches.html">مراکز</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="services.html#cardiology">قلب و عروق</a></li>
+                        <li><a href="services.html#neurology">مغز و اعصاب</a></li>
+                        <li><a href="radio-pharmacy.html">⚛️ رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</li>
+                        <li><i class="fas fa-envelope"></i> info@sahandimaging.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۲ مرکز تخصصی تصویربرداری پزشکی سهند</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('doctorRegisterForm');
+            const errorBox = document.getElementById('registerError');
+            const errorMessage = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('registerSuccess');
+            const generatedCode = document.getElementById('generatedCode');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get values
+                const firstName = document.getElementById('regFirstName').value.trim();
+                const lastName = document.getElementById('regLastName').value.trim();
+                const medicalCode = document.getElementById('regMedicalCode').value.trim();
+                const specialty = document.getElementById('regSpecialty').value;
+                const phone = document.getElementById('regPhone').value.trim();
+                const password = document.getElementById('regPassword').value;
+                const confirmPassword = document.getElementById('regConfirmPassword').value;
+                const terms = document.getElementById('termsCheck').checked;
+
+                // Validate
+                if (!firstName || !lastName || !medicalCode || !specialty || !phone || !password) {
+                    errorMessage.textContent = 'لطفاً تمام فیلدهای ضروری را پر کنید';
+                    errorBox.style.display = 'block';
+                    return;
+                }
+
+                if (password.length < 6) {
+                    errorMessage.textContent = 'رمز عبور باید حداقل ۶ کاراکتر باشد';
+                    errorBox.style.display = 'block';
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    errorMessage.textContent = 'رمز عبور و تکرار آن مطابقت ندارد';
+                    errorBox.style.display = 'block';
+                    return;
+                }
+
+                if (!/^09[0-9]{9}$/.test(phone)) {
+                    errorMessage.textContent = 'شماره تماس معتبر وارد کنید (مثال: ۰۹۱۲۳۴۵۶۷۸۹)';
+                    errorBox.style.display = 'block';
+                    return;
+                }
+
+                if (!terms) {
+                    errorMessage.textContent = 'لطفاً قوانین و مقررات را بپذیرید';
+                    errorBox.style.display = 'block';
+                    return;
+                }
+
+                // Generate doctor code
+                const code = 'DR-' + String(Math.floor(Math.random() * 9000 + 1000));
+                generatedCode.textContent = code;
+
+                // Show loading
+                const btn = this.querySelector('.btn-primary');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ثبت‌نام...';
+                btn.disabled = true;
+
+                // Simulate registration
+                setTimeout(() => {
+                    form.style.display = 'none';
+                    successDiv.style.display = 'block';
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 1500);
+            });
+
+            // Clear error on input
+            document.querySelectorAll('#doctorRegisterForm input, #doctorRegisterForm select').forEach(input => {
+                input.addEventListener('input', () => {
+                    errorBox.style.display = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

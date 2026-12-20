@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نوبت‌دهی آنلاین - مرکز تصویربرداری سهند</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <style>
+        /* ===== APPOINTMENT PAGE ===== */
+        .appointment-page {
+            padding: 40px 0 80px;
+            background: var(--bg-light);
+        }
+
+        .appointment-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== INTEGRATION BADGE ===== */
+        .integration-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: rgba(0, 180, 216, 0.05);
+            border: 1px solid rgba(0, 180, 216, 0.1);
+            border-radius: var(--radius-full);
+            margin-bottom: 32px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .integration-badge i {
+            color: var(--accent-cyan);
+            font-size: 20px;
+        }
+
+        .integration-badge .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #2ED573;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        /* ===== STEPPER ===== */
+        .stepper {
+            background: var(--bg-white);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stepper-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .stepper-progress::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: var(--bg-gray);
+            z-index: 0;
+        }
+
+        .stepper-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-gray);
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .stepper-step.active .step-number {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+        }
+
+        .stepper-step.completed .step-number {
+            background: #2ED573;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: var(--text-gray);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .stepper-step.active .step-label {
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        /* ===== STEP CONTENT ===== */
+        .step-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-content h2 {
+            font-size: 24px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .step-content .step-desc {
+            color: var(--text-gray);
+            margin-bottom: 24px;
+        }
+
+        /* ===== OPTION CARDS ===== */
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-card {
+            padding: 16px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-white);
+        }
+
+        .option-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .option-card.selected {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 180, 216, 0.05);
+            box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.1);
+        }
+
+        .option-card i {
+            font-size: 28px;
+            color: var(--accent-cyan);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .option-card h4 {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .option-card p {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin: 0;
+        }
+
+        .option-card .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border-radius: var(--radius-full);
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        /* ===== DOCTOR CARDS ===== */
+        .doctor-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .doctor-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-white);
+        }
+
+        .doctor-card:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .doctor-card.selected {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 180, 216, 0.05);
+        }
+
+        .doctor-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .doctor-info h4 {
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .doctor-info p {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin: 0;
+        }
+
+        .doctor-info .status {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .status.available {
+            background: rgba(46, 213, 115, 0.1);
+            color: #2ED573;
+        }
+
+        .status.busy {
+            background: rgba(235, 87, 87, 0.1);
+            color: #EB5757;
+        }
+
+        /* ===== CALENDAR ===== */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-day {
+            padding: 10px 4px;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--bg-gray);
+            background: var(--bg-white);
+        }
+
+        .calendar-day:hover:not(.disabled) {
+            border-color: var(--accent-cyan);
+        }
+
+        .calendar-day.selected {
+            background: var(--accent-cyan);
+            color: white;
+            border-color: var(--accent-cyan);
+        }
+
+        .calendar-day.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .calendar-day .day-number {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .calendar-day .day-name {
+            font-size: 10px;
+            opacity: 0.7;
+        }
+
+        .calendar-day.weekend .day-name {
+            color: #EB5757;
+        }
+
+        /* ===== TIME SLOTS ===== */
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .time-slot {
+            padding: 10px 20px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-white);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .time-slot:hover:not(.disabled) {
+            border-color: var(--accent-cyan);
+        }
+
+        .time-slot.selected {
+            background: var(--accent-cyan);
+            color: white;
+            border-color: var(--accent-cyan);
+        }
+
+        .time-slot.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* ===== SUMMARY ===== */
+        .summary-box {
+            background: var(--bg-light);
+            padding: 20px 24px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 24px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item .label {
+            color: var(--text-gray);
+        }
+
+        .summary-item .value {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* ===== PATIENT FORM ===== */
+        .patient-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .patient-form .form-group {
+            margin-bottom: 16px;
+        }
+
+        .patient-form .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .patient-form .form-group input,
+        .patient-form .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--bg-white);
+            color: var(--text-dark);
+        }
+
+        .patient-form .form-group input:focus,
+        .patient-form .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        .patient-form .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* ===== STEPPER ACTIONS ===== */
+        .stepper-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--bg-gray);
+        }
+
+        .stepper-actions .btn-secondary {
+            background: var(--bg-gray);
+            border: none;
+            color: var(--text-dark);
+        }
+
+        .stepper-actions .btn-secondary:hover {
+            background: var(--text-gray);
+            color: white;
+        }
+
+        /* ===== SUCCESS ===== */
+        .success-page {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-page i {
+            font-size: 72px;
+            color: #2ED573;
+            margin-bottom: 16px;
+        }
+
+        .success-page h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .success-page p {
+            color: var(--text-gray);
+            margin-bottom: 4px;
+        }
+
+        .success-page .code {
+            display: inline-block;
+            padding: 12px 32px;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin: 16px 0;
+            letter-spacing: 4px;
+            border: 2px dashed var(--accent-cyan);
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .stepper {
+                padding: 20px 16px;
+            }
+
+            .stepper-progress {
+                flex-wrap: wrap;
+                gap: 12px;
+                justify-content: center;
+            }
+
+            .stepper-progress::before {
+                display: none;
+            }
+
+            .step-label {
+                font-size: 10px;
+            }
+
+            .step-number {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+
+            .option-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .patient-form .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .doctor-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .calendar-day {
+                padding: 6px 2px;
+            }
+
+            .calendar-day .day-number {
+                font-size: 13px;
+            }
+
+            .calendar-day .day-name {
+                font-size: 9px;
+            }
+
+            .time-slots {
+                gap: 6px;
+            }
+
+            .time-slot {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+
+            .stepper-actions {
+                flex-direction: column;
+            }
+
+            .stepper-actions .btn-primary,
+            .stepper-actions .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .summary-box {
+                padding: 16px;
+            }
+
+            .summary-item {
+                font-size: 14px;
+            }
+
+            .success-page .code {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .integration-badge {
+                font-size: 13px;
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">سهند</div>
+                <div class="logo-text">
+                    مرکز تصویربرداری سهند
+                    <span>پیشرو در تصویربرداری پزشکی</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="equipment.html">دستگاه‌ها</a></li>
+                <li><a href="branches.html">مراکز</a></li>
+                <li><a href="services.html">خدمات</a></li>
+                <li><a href="radio-pharmacy.html" class="radio-link">⚛️ رادیودارو</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+                <li><a href="portal.html">پورتال بیماران</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="appointment.html" class="btn-appointment">
+                    <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== PAGE HERO ===== -->
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <h1>نوبت‌دهی آنلاین</h1>
+                <p>در کمتر از ۲ دقیقه نوبت خود را رزرو کنید</p>
+            </div>
+        </section>
+
+        <!-- ===== APPOINTMENT ===== -->
+        <section class="appointment-page">
+            <div class="appointment-container">
+                <div class="integration-badge">
+                    <i class="fas fa-link"></i>
+                    <span>اتصال به سامانه نوبت‌دهی یکپارچه سهند</span>
+                    <span class="status-dot"></span>
+                    <span style="font-size:13px;color:#2ED573;font-weight:600;">آنلاین</span>
+                </div>
+
+                <div class="stepper" id="appointmentStepper">
+                    <!-- ===== STEPPER PROGRESS ===== -->
+                    <div class="stepper-progress">
+                        <div class="stepper-step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <span class="step-label">انتخاب مرکز</span>
+                        </div>
+                        <div class="stepper-step" data-step="2">
+                            <div class="step-number">2</div>
+                            <span class="step-label">انتخاب خدمت</span>
+                        </div>
+                        <div class="stepper-step" data-step="3">
+                            <div class="step-number">3</div>
+                            <span class="step-label">انتخاب پزشک</span>
+                        </div>
+                        <div class="stepper-step" data-step="4">
+                            <div class="step-number">4</div>
+                            <span class="step-label">تاریخ و ساعت</span>
+                        </div>
+                        <div class="stepper-step" data-step="5">
+                            <div class="step-number">5</div>
+                            <span class="step-label">تایید نهایی</span>
+                        </div>
+                    </div>
+
+                    <!-- ===== STEP 1: BRANCH ===== -->
+                    <div class="step-content active" data-step="1">
+                        <h2>انتخاب مرکز</h2>
+                        <p class="step-desc">لطفاً مرکز مورد نظر خود را انتخاب کنید</p>
+                        <div class="option-grid" id="branchOptions">
+                            <div class="option-card" data-value="central">
+                                <i class="fas fa-building"></i>
+                                <h4>شعبه مرکزی</h4>
+                                <p>تهران، ولیعصر</p>
+                                <span class="badge">⭐ ویژه</span>
+                            </div>
+                            <div class="option-card" data-value="west">
+                                <i class="fas fa-building"></i>
+                                <h4>شعبه غرب</h4>
+                                <p>تهران، سعادت‌آباد</p>
+                            </div>
+                            <div class="option-card" data-value="north">
+                                <i class="fas fa-building"></i>
+                                <h4>شعبه شمال</h4>
+                                <p>تهران، تجریش</p>
+                            </div>
+                            <div class="option-card" data-value="isfahan">
+                                <i class="fas fa-building"></i>
+                                <h4>شعبه اصفهان</h4>
+                                <p>اصفهان، چهارباغ</p>
+                            </div>
+                            <div class="option-card" data-value="shiraz">
+                                <i class="fas fa-building"></i>
+                                <h4>شعبه شیراز</h4>
+                                <p>شیراز، معالی آباد</p>
+                            </div>
+                            <div class="option-card" data-value="mashhad">
+                                <i class="fas fa-building"></i>
+                                <h4>شعبه مشهد</h4>
+                                <p>مشهد، وکیل‌آباد</p>
+                            </div>
+                            <div class="option-card" data-value="tabriz">
+                                <i class="fas fa-building"></i>
+                                <h4>شعبه تبریز</h4>
+                                <p>تبریز، امام</p>
+                            </div>
+                        </div>
+                        <div class="stepper-actions">
+                            <span></span>
+                            <button class="btn-primary next-step" data-next="2">
+                                ادامه <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===== STEP 2: SERVICE ===== -->
+                    <div class="step-content" data-step="2">
+                        <h2>انتخاب خدمت</h2>
+                        <p class="step-desc">نوع خدمت تصویربرداری مورد نظر را انتخاب کنید</p>
+                        <div class="option-grid" id="serviceOptions">
+                            <div class="option-card" data-value="ct-angio">
+                                <i class="fas fa-microscope"></i>
+                                <h4>CT Angio</h4>
+                                <p>تصویربرداری عروق</p>
+                                <span class="badge">⭐ ویژه</span>
+                            </div>
+                            <div class="option-card" data-value="mri">
+                                <i class="fas fa-magnet"></i>
+                                <h4>MRI</h4>
+                                <p>تصویربرداری تشدید مغناطیسی</p>
+                            </div>
+                            <div class="option-card" data-value="ct">
+                                <i class="fas fa-x-ray"></i>
+                                <h4>CT اسکن</h4>
+                                <p>سی‌تی اسکن</p>
+                            </div>
+                            <div class="option-card" data-value="ultrasound">
+                                <i class="fas fa-wave-square"></i>
+                                <h4>سونوگرافی</h4>
+                                <p>اولتراسوند</p>
+                            </div>
+                            <div class="option-card" data-value="mammography">
+                                <i class="fas fa-female"></i>
+                                <h4>ماموگرافی</h4>
+                                <p>تصویربرداری پستان</p>
+                            </div>
+                            <div class="option-card" data-value="radio">
+                                <i class="fas fa-atom"></i>
+                                <h4>⚛️ رادیودارو</h4>
+                                <p>طب هسته‌ای</p>
+                                <span class="badge">تخصصی</span>
+                            </div>
+                        </div>
+                        <div class="stepper-actions">
+                            <button class="btn-secondary prev-step" data-prev="1">
+                                <i class="fas fa-arrow-right"></i> قبلی
+                            </button>
+                            <button class="btn-primary next-step" data-next="3">
+                                ادامه <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===== STEP 3: DOCTOR ===== -->
+                    <div class="step-content" data-step="3">
+                        <h2>انتخاب پزشک</h2>
+                        <p class="step-desc">پزشک یا تکنسین مورد نظر را انتخاب کنید</p>
+                        <div class="doctor-grid" id="doctorOptions">
+                            <div class="doctor-card" data-value="dr-rezaei">
+                                <div class="doctor-avatar">ر</div>
+                                <div class="doctor-info">
+                                    <h4>دکتر محمد رضایی</h4>
+                                    <p>متخصص رادیولوژی - فوق تخصص قلب</p>
+                                    <span class="status available">✅ نوبت آزاد</span>
+                                </div>
+                            </div>
+                            <div class="doctor-card" data-value="dr-karimi">
+                                <div class="doctor-avatar">ک</div>
+                                <div class="doctor-info">
+                                    <h4>دکتر علی کریمی</h4>
+                                    <p>متخصص رادیولوژی - MRI</p>
+                                    <span class="status available">✅ نوبت آزاد</span>
+                                </div>
+                            </div>
+                            <div class="doctor-card" data-value="dr-mohammadi">
+                                <div class="doctor-avatar">م</div>
+                                <div class="doctor-info">
+                                    <h4>دکتر سارا محمدی</h4>
+                                    <p>متخصص رادیولوژی - سونوگرافی</p>
+                                    <span class="status busy">❌ نوبت پر</span>
+                                </div>
+                            </div>
+                            <div class="doctor-card" data-value="dr-ahmadi">
+                                <div class="doctor-avatar">ا</div>
+                                <div class="doctor-info">
+                                    <h4>دکتر احمد احمدی</h4>
+                                    <p>متخصص رادیولوژی - CT</p>
+                                    <span class="status available">✅ نوبت آزاد</span>
+                                </div>
+                            </div>
+                            <div class="doctor-card" data-value="dr-nuclear">
+                                <div class="doctor-avatar">ه</div>
+                                <div class="doctor-info">
+                                    <h4>دکتر هادی نوری</h4>
+                                    <p>متخصص طب هسته‌ای - رادیودارو</p>
+                                    <span class="status available">✅ نوبت آزاد</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stepper-actions">
+                            <button class="btn-secondary prev-step" data-prev="2">
+                                <i class="fas fa-arrow-right"></i> قبلی
+                            </button>
+                            <button class="btn-primary next-step" data-next="4">
+                                ادامه <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===== STEP 4: DATE & TIME ===== -->
+                    <div class="step-content" data-step="4">
+                        <h2>انتخاب تاریخ و ساعت</h2>
+                        <p class="step-desc">تاریخ و ساعت مورد نظر را انتخاب کنید</p>
+                        
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Generated by JS -->
+                        </div>
+                        
+                        <div class="time-slots" id="timeSlots">
+                            <div class="time-slot" data-time="09:00">۰۹:۰۰</div>
+                            <div class="time-slot" data-time="09:30">۰۹:۳۰</div>
+                            <div class="time-slot" data-time="10:00">۱۰:۰۰</div>
+                            <div class="time-slot" data-time="10:30">۱۰:۳۰</div>
+                            <div class="time-slot" data-time="11:00">۱۱:۰۰</div>
+                            <div class="time-slot" data-time="11:30">۱۱:۳۰</div>
+                            <div class="time-slot" data-time="12:00">۱۲:۰۰</div>
+                            <div class="time-slot" data-time="14:00">۱۴:۰۰</div>
+                            <div class="time-slot" data-time="14:30">۱۴:۳۰</div>
+                            <div class="time-slot" data-time="15:00">۱۵:۰۰</div>
+                            <div class="time-slot" data-time="15:30">۱۵:۳۰</div>
+                            <div class="time-slot" data-time="16:00">۱۶:۰۰</div>
+                            <div class="time-slot" data-time="16:30">۱۶:۳۰</div>
+                            <div class="time-slot" data-time="17:00">۱۷:۰۰</div>
+                            <div class="time-slot disabled" data-time="17:30">۱۷:۳۰</div>
+                            <div class="time-slot disabled" data-time="18:00">۱۸:۰۰</div>
+                        </div>
+                        
+                        <div class="stepper-actions">
+                            <button class="btn-secondary prev-step" data-prev="3">
+                                <i class="fas fa-arrow-right"></i> قبلی
+                            </button>
+                            <button class="btn-primary next-step" data-next="5">
+                                ادامه <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===== STEP 5: CONFIRMATION ===== -->
+                    <div class="step-content" data-step="5">
+                        <h2>تایید نهایی</h2>
+                        <p class="step-desc">اطلاعات خود را بررسی و نوبت را ثبت کنید</p>
+                        
+                        <div class="summary-box" id="summaryBox">
+                            <div class="summary-item">
+                                <span class="label">مرکز</span>
+                                <span class="value" id="summaryBranch">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">خدمت</span>
+                                <span class="value" id="summaryService">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">پزشک</span>
+                                <span class="value" id="summaryDoctor">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">تاریخ</span>
+                                <span class="value" id="summaryDate">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">ساعت</span>
+                                <span class="value" id="summaryTime">-</span>
+                            </div>
+                        </div>
+
+                        <form class="patient-form" id="patientInfoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>نام و نام خانوادگی *</label>
+                                    <input type="text" id="patientName" placeholder="نام کامل" required />
+                                </div>
+                                <div class="form-group">
+                                    <label>شماره تماس *</label>
+                                    <input type="tel" id="patientPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required />
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>کد ملی</label>
+                                    <input type="text" id="patientNational" placeholder="۱۰ رقم" />
+                                </div>
+                                <div class="form-group">
+                                    <label>ایمیل</label>
+                                    <input type="email" id="patientEmail" placeholder="example@email.com" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>توضیحات اضافی</label>
+                                <textarea id="patientNotes" placeholder="هر گونه توضیح اضافی..." rows="3"></textarea>
+                            </div>
+                        </form>
+
+                        <div class="stepper-actions">
+                            <button class="btn-secondary prev-step" data-prev="4">
+                                <i class="fas fa-arrow-right"></i> قبلی
+                            </button>
+                            <button class="btn-primary" id="submitAppointment">
+                                <i class="fas fa-check"></i> ثبت نوبت
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===== SUCCESS ===== -->
+                    <div class="success-page" id="successPage" style="display:none;">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>نوبت شما با موفقیت ثبت شد!</h2>
+                        <p>کد پیگیری نوبت شما:</p>
+                        <div class="code" id="finalCode">SAH-۱۴۰۲-۱۰-۱۵-۰۰۴۲</div>
+                        <p style="font-size:14px;color:var(--text-gray);">
+                            اطلاعات نوبت برای شما پیامک خواهد شد.
+                        </p>
+                        <p style="font-size:14px;color:var(--text-gray);">
+                            در صورت نیاز با شماره ۰۲۱-۲۲۳۳۴۴۵۵ تماس بگیرید.
+                        </p>
+                        <div class="success-actions">
+                            <a href="index.html" class="btn-primary">
+                                <i class="fas fa-home"></i> بازگشت به صفحه اصلی
+                            </a>
+                            <a href="portal.html" class="btn-secondary">
+                                <i class="fas fa-user"></i> ورود به پورتال
+                            </a>
+                            <button class="btn-secondary" onclick="location.reload()">
+                                <i class="fas fa-plus"></i> نوبت جدید
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon">سهند</div>
+                        <div class="logo-text">
+                            مرکز تصویربرداری سهند
+                            <span>پیشرو در تصویربرداری پزشکی</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        اولین و تنها مرکز دارای CT Angio 128-Slice و تخصصی‌ترین مرکز رادیودارو در ایران
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-aparat"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">صفحه اصلی</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="equipment.html">دستگاه‌ها</a></li>
+                        <li><a href="branches.html">مراکز</a></li>
+                        <li><a href="radio-pharmacy.html">⚛️ رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="services.html#cardiology">قلب و عروق</a></li>
+                        <li><a href="services.html#neurology">مغز و اعصاب</a></li>
+                        <li><a href="radio-pharmacy.html">⚛️ رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</li>
+                        <li><i class="fas fa-envelope"></i> info@sahandimaging.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۲ مرکز تخصصی تصویربرداری پزشکی سهند</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // ===== APPOINTMENT STEPPER =====
+    document.addEventListener('DOMContentLoaded', function() {
+        const steps = document.querySelectorAll('.stepper-step');
+        const contents = document.querySelectorAll('.step-content');
+        let currentStep = 1;
+        const totalSteps = steps.length;
+
+        const appointmentData = {
+            branch: null,
+            service: null,
+            doctor: null,
+            date: null,
+            time: null
+        };
+
+        // ===== BRANCH SELECTION =====
+        document.querySelectorAll('#branchOptions .option-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('#branchOptions .option-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                appointmentData.branch = this.dataset.value;
+            });
+        });
+
+        // ===== SERVICE SELECTION =====
+        document.querySelectorAll('#serviceOptions .option-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('#serviceOptions .option-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                appointmentData.service = this.dataset.value;
+            });
+        });
+
+        // ===== DOCTOR SELECTION =====
+        document.querySelectorAll('#doctorOptions .doctor-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('#doctorOptions .doctor-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                appointmentData.doctor = this.dataset.value;
+            });
+        });
+
+        // ===== DATE SELECTION =====
+        // Generate Persian calendar
+        const calendarGrid = document.getElementById('calendarGrid');
+        const persianMonths = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+        const persianDays = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+        const today = new Date();
+        const currentMonth = today.getMonth();
+        const currentYear = today.getFullYear();
+        const currentDay = today.getDate();
+
+        function generateCalendar() {
+            calendarGrid.innerHTML = '';
+            
+            // Day headers
+            persianDays.forEach(day => {
+                const div = document.createElement('div');
+                div.className = 'calendar-day';
+                div.style.fontWeight = '700';
+                div.style.fontSize = '11px';
+                div.style.color = 'var(--text-gray)';
+                div.textContent = day;
+                calendarGrid.appendChild(div);
+            });
+            
+            const startDay = 3; // Wednesday
+            
+            // Empty days
+            for (let i = 0; i < startDay; i++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day disabled';
+                div.textContent = '';
+                calendarGrid.appendChild(div);
+            }
+            
+            // Days of month
+            for (let i = 1; i <= 30; i++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day';
+                
+                if (i < currentDay && currentMonth === today.getMonth()) {
+                    div.classList.add('disabled');
+                }
+                
+                if (i === currentDay && currentMonth === today.getMonth()) {
+                    div.style.borderColor = 'var(--accent-cyan)';
+                    div.style.background = 'rgba(0, 180, 216, 0.05)';
+                }
+                
+                // Weekend (Friday = 6)
+                const dayOfWeek = (startDay + i - 1) % 7;
+                if (dayOfWeek === 6) {
+                    div.classList.add('weekend');
+                }
+                
+                div.innerHTML = `
+                    <div class="day-number">${i}</div>
+                    <div class="day-name">${persianDays[dayOfWeek]}</div>
+                `;
+                
+                if (!div.classList.contains('disabled')) {
+                    div.addEventListener('click', function() {
+                        document.querySelectorAll('.calendar-day').forEach(d => {
+                            if (!d.classList.contains('disabled')) {
+                                d.classList.remove('selected');
+                            }
+                        });
+                        this.classList.add('selected');
+                        appointmentData.date = `${persianMonths[currentMonth]} ${i}، ${currentYear}`;
+                        
+                        // Update time slots
+                        document.querySelectorAll('#timeSlots .time-slot').forEach(slot => {
+                            slot.classList.remove('disabled');
+                            if (Math.random() > 0.7) {
+                                slot.classList.add('disabled');
+                                slot.classList.remove('selected');
+                            }
+                        });
+                    });
+                }
+                
+                calendarGrid.appendChild(div);
+            }
+        }
+        generateCalendar();
+
+        // ===== TIME SELECTION =====
+        document.querySelectorAll('#timeSlots .time-slot:not(.disabled)').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('#timeSlots .time-slot').forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+                appointmentData.time = this.dataset.time;
+            });
+        });
+
+        // ===== UPDATE STEPPER =====
+        function updateStepper(step) {
+            steps.forEach((s, index) => {
+                const num = index + 1;
+                s.classList.remove('active', 'completed');
+                if (num === step) {
+                    s.classList.add('active');
+                } else if (num < step) {
+                    s.classList.add('completed');
+                }
+            });
+
+            contents.forEach(c => {
+                c.classList.remove('active');
+                if (parseInt(c.dataset.step) === step) {
+                    c.classList.add('active');
+                }
+            });
+
+            currentStep = step;
+            document.querySelector('.stepper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ===== NEXT STEP =====
+        document.querySelectorAll('.next-step').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const next = parseInt(this.dataset.next);
+                
+                if (currentStep === 1 && !appointmentData.branch) {
+                    alert('لطفاً یک مرکز را انتخاب کنید');
+                    return;
+                }
+                if (currentStep === 2 && !appointmentData.service) {
+                    alert('لطفاً یک خدمت را انتخاب کنید');
+                    return;
+                }
+                if (currentStep === 3 && !appointmentData.doctor) {
+                    alert('لطفاً یک پزشک را انتخاب کنید');
+                    return;
+                }
+                if (currentStep === 4) {
+                    if (!appointmentData.date) {
+                        alert('لطفاً یک تاریخ را انتخاب کنید');
+                        return;
+                    }
+                    if (!appointmentData.time) {
+                        alert('لطفاً یک ساعت را انتخاب کنید');
+                        return;
+                    }
+                }
+                
+                if (next === 5) {
+                    updateSummary();
+                }
+                
+                if (next <= totalSteps) {
+                    updateStepper(next);
+                }
+            });
+        });
+
+        // ===== PREV STEP =====
+        document.querySelectorAll('.prev-step').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const prev = parseInt(this.dataset.prev);
+                if (prev >= 1) {
+                    updateStepper(prev);
+                }
+            });
+        });
+
+        // ===== UPDATE SUMMARY =====
+        function updateSummary() {
+            const branchNames = {
+                'central': 'شعبه مرکزی - تهران',
+                'west': 'شعبه غرب - تهران',
+                'north': 'شعبه شمال - تهران',
+                'isfahan': 'شعبه اصفهان',
+                'shiraz': 'شعبه شیراز',
+                'mashhad': 'شعبه مشهد',
+                'tabriz': 'شعبه تبریز'
+            };
+            
+            const serviceNames = {
+                'ct-angio': 'CT Angio (⭐ اولین در ایران)',
+                'mri': 'MRI',
+                'ct': 'CT اسکن',
+                'ultrasound': 'سونوگرافی',
+                'mammography': 'ماموگرافی',
+                'radio': '⚛️ رادیودارو و طب هسته‌ای'
+            };
+            
+            const doctorNames = {
+                'dr-rezaei': 'دکتر محمد رضایی',
+                'dr-karimi': 'دکتر علی کریمی',
+                'dr-mohammadi': 'دکتر سارا محمدی',
+                'dr-ahmadi': 'دکتر احمد احمدی',
+                'dr-nuclear': 'دکتر هادی نوری'
+            };
+            
+            document.getElementById('summaryBranch').textContent = branchNames[appointmentData.branch] || '-';
+            document.getElementById('summaryService').textContent = serviceNames[appointmentData.service] || '-';
+            document.getElementById('summaryDoctor').textContent = doctorNames[appointmentData.doctor] || '-';
+            document.getElementById('summaryDate').textContent = appointmentData.date || '-';
+            document.getElementById('summaryTime').textContent = appointmentData.time || '-';
+        }
+
+        // ===== SUBMIT =====
+        document.getElementById('submitAppointment').addEventListener('click', function() {
+            const name = document.getElementById('patientName');
+            const phone = document.getElementById('patientPhone');
+            
+            if (!name.value.trim()) {
+                alert('لطفاً نام و نام خانوادگی خود را وارد کنید');
+                name.focus();
+                return;
+            }
+            if (!phone.value.trim()) {
+                alert('لطفاً شماره تماس خود را وارد کنید');
+                phone.focus();
+                return;
+            }
+            if (!/^09[0-9]{9}$/.test(phone.value.trim())) {
+                alert('لطفاً شماره تماس معتبر وارد کنید (مثال: ۰۹۱۲۳۴۵۶۷۸۹)');
+                phone.focus();
+                return;
+            }
+            
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال ثبت...';
+            this.disabled = true;
+            
+            setTimeout(() => {
+                const code = 'SAH-' + 
+                    Math.floor(1402 + Math.random() * 2) + '-' +
+                    String(Math.floor(Math.random() * 900 + 100)) + '-' +
+                    String(Math.floor(Math.random() * 9000 + 1000));
+                
+                document.getElementById('finalCode').textContent = code;
+                document.querySelector('.stepper-progress').style.display = 'none';
+                contents.forEach(c => c.style.display = 'none');
+                document.getElementById('successPage').style.display = 'block';
+                document.querySelector('.stepper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1500);
+        });
+
+        // ===== STEP CLICK NAVIGATION =====
+        steps.forEach((step, index) => {
+            step.addEventListener('click', function() {
+                const stepNum = index + 1;
+                if (stepNum <= currentStep) {
+                    updateStepper(stepNum);
+                }
+            });
+        });
+
+        // ===== EXPOSE =====
+        window.appointmentData = appointmentData;
+        window.updateStepper = updateStepper;
+    });
+    </script>
+</body>
+</html>

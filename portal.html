@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پورتال بیماران - مرکز تصویربرداری سهند</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <style>
+        .portal-dashboard {
+            padding: 40px 0 80px;
+            background: var(--bg-light);
+        }
+
+        .portal-header {
+            background: var(--bg-white);
+            padding: 24px 32px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .portal-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .portal-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .portal-user-info h3 {
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .portal-user-info p {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .portal-logout {
+            color: #EB5757;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .portal-logout:hover {
+            background: rgba(235, 87, 87, 0.08);
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .portal-card {
+            background: var(--bg-white);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .portal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .portal-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--bg-gray);
+        }
+
+        .portal-card-header h4 {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .portal-card-header h4 i {
+            color: var(--accent-cyan);
+        }
+
+        .portal-card-header .badge {
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: rgba(46, 213, 115, 0.1);
+            color: #2ED573;
+        }
+
+        .badge-warning {
+            background: rgba(242, 201, 76, 0.1);
+            color: #F2C94C;
+        }
+
+        .badge-primary {
+            background: rgba(0, 180, 216, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .appointment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg-gray);
+        }
+
+        .appointment-item:last-child {
+            border-bottom: none;
+        }
+
+        .appointment-info .date {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .appointment-info .service {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .appointment-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+        }
+
+        .status-confirmed {
+            background: rgba(46, 213, 115, 0.1);
+            color: #2ED573;
+        }
+
+        .status-pending {
+            background: rgba(242, 201, 76, 0.1);
+            color: #F2C94C;
+        }
+
+        .status-cancelled {
+            background: rgba(235, 87, 87, 0.1);
+            color: #EB5757;
+        }
+
+        .report-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .report-item:last-child {
+            border-bottom: none;
+        }
+
+        .report-info .title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .report-info .date {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .btn-download {
+            padding: 6px 14px;
+            background: var(--accent-cyan);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .btn-download:hover {
+            background: var(--accent-teal);
+            transform: scale(1.05);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .quick-action-btn {
+            padding: 16px;
+            background: var(--bg-light);
+            border: 2px solid var(--bg-gray);
+            border-radius: var(--radius-md);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .quick-action-btn:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 180, 216, 0.05);
+        }
+
+        .quick-action-btn i {
+            font-size: 24px;
+            color: var(--accent-cyan);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .quick-action-btn span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+                padding: 0 16px;
+            }
+
+            .portal-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .portal-user {
+                flex-direction: column;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-item {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .report-item {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">سهند</div>
+                <div class="logo-text">
+                    مرکز تصویربرداری سهند
+                    <span>پیشرو در تصویربرداری پزشکی</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="equipment.html">دستگاه‌ها</a></li>
+                <li><a href="branches.html">مراکز</a></li>
+                <li><a href="services.html">خدمات</a></li>
+                <li><a href="radio-pharmacy.html">رادیودارو</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+                <li><a href="portal.html" class="active">پورتال بیماران</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="appointment.html" class="btn-appointment">
+                    <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <h1>پورتال بیماران</h1>
+                <p>مشاهده سوابق، نوبت‌ها و گزارشات تصویربرداری</p>
+            </div>
+        </section>
+
+        <section class="portal-dashboard">
+            <div class="portal-header">
+                <div class="portal-user">
+                    <div class="portal-avatar">م</div>
+                    <div class="portal-user-info">
+                        <h3>محمد رضایی</h3>
+                        <p>کد ملی: ۰۰۱۱۲۳۴۵۶۷ • آخرین بازدید: ۱۴۰۲/۱۰/۱۵</p>
+                    </div>
+                </div>
+                <a href="portal-login.html" class="portal-logout">
+                    <i class="fas fa-sign-out-alt"></i> خروج
+                </a>
+            </div>
+
+            <div class="portal-grid">
+                <!-- Appointments -->
+                <div class="portal-card">
+                    <div class="portal-card-header">
+                        <h4><i class="fas fa-calendar-check"></i> نوبت‌های من</h4>
+                        <span class="badge badge-success">۲ نوبت فعال</span>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="appointment-info">
+                            <div class="date">۱۴۰۲/۱۰/۲۰ - ۱۰:۰۰</div>
+                            <div class="service">CT Angio قلب - شعبه مرکزی</div>
+                        </div>
+                        <span class="appointment-status status-confirmed">تایید شده</span>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="appointment-info">
+                            <div class="date">۱۴۰۲/۱۱/۰۵ - ۱۴:۳۰</div>
+                            <div class="service">MRI مغز - شعبه غرب</div>
+                        </div>
+                        <span class="appointment-status status-pending">در انتظار تایید</span>
+                    </div>
+                    <div style="margin-top:12px;text-align:left;">
+                        <a href="appointment.html" class="btn-small">
+                            <i class="fas fa-plus"></i> نوبت جدید
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Reports -->
+                <div class="portal-card">
+                    <div class="portal-card-header">
+                        <h4><i class="fas fa-file-medical-alt"></i> گزارشات تصویربرداری</h4>
+                        <span class="badge badge-primary">۳ گزارش جدید</span>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-info">
+                            <div class="title">گزارش CT Angio قلب</div>
+                            <div class="date">۱۴۰۲/۱۰/۱۰ • دکتر رضایی</div>
+                        </div>
+                        <button class="btn-download">
+                            <i class="fas fa-download"></i> دانلود
+                        </button>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-info">
+                            <div class="title">گزارش MRI مغز</div>
+                            <div class="date">۱۴۰۲/۰۹/۲۵ • دکتر کریمی</div>
+                        </div>
+                        <button class="btn-download">
+                            <i class="fas fa-download"></i> دانلود
+                        </button>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-info">
+                            <div class="title">گزارش سونوگرافی شکم</div>
+                            <div class="date">۱۴۰۲/۰۹/۱۵ • دکتر محمدی</div>
+                        </div>
+                        <button class="btn-download">
+                            <i class="fas fa-download"></i> دانلود
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="portal-card" style="grid-column: 1 / -1;">
+                    <div class="portal-card-header">
+                        <h4><i class="fas fa-bolt"></i> دسترسی سریع</h4>
+                    </div>
+                    <div class="quick-actions">
+                        <a href="appointment.html" class="quick-action-btn">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>رزرو نوبت جدید</span>
+                        </a>
+                        <a href="#" class="quick-action-btn" id="viewImagesBtn">
+                            <i class="fas fa-images"></i>
+                            <span>مشاهده تصاویر</span>
+                        </a>
+                        <a href="#" class="quick-action-btn" id="downloadAllBtn">
+                            <i class="fas fa-file-archive"></i>
+                            <span>دانلود همه گزارشات</span>
+                        </a>
+                        <a href="contact.html" class="quick-action-btn">
+                            <i class="fas fa-headset"></i>
+                            <span>تماس با پشتیبانی</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon">سهند</div>
+                        <div class="logo-text">
+                            مرکز تصویربرداری سهند
+                            <span>پیشرو در تصویربرداری پزشکی</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        اولین و تنها مرکز دارای CT Angio 128-Slice و تخصصی‌ترین مرکز رادیودارو در ایران
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-aparat"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">صفحه اصلی</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="equipment.html">دستگاه‌ها</a></li>
+                        <li><a href="branches.html">مراکز</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="services.html#cardiology">قلب و عروق</a></li>
+                        <li><a href="services.html#neurology">مغز و اعصاب</a></li>
+                        <li><a href="radio-pharmacy.html">رادیودارو</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</li>
+                        <li><i class="fas fa-envelope"></i> info@sahandimaging.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۲ مرکز تخصصی تصویربرداری پزشکی سهند</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Download buttons
+            document.querySelectorAll('.btn-download').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-check"></i> دانلود شد';
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.disabled = false;
+                        }, 2000);
+                    }, 1000);
+                });
+            });
+
+            // Quick actions
+            document.getElementById('viewImagesBtn')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('📸 تصاویر تصویربرداری شما:\n\n' +
+                    '1. CT Angio قلب - ۱۴۰۲/۱۰/۱۰\n' +
+                    '2. MRI مغز - ۱۴۰۲/۰۹/۲۵\n' +
+                    '3. سونوگرافی شکم - ۱۴۰۲/۰۹/۱۵\n\n' +
+                    'برای مشاهده تصاویر کامل به مرکز مراجعه فرمایید.');
+            });
+
+            document.getElementById('downloadAllBtn')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال آماده‌سازی...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    alert('✅ همه گزارشات با موفقیت دانلود شدند!\n' +
+                        'فایل‌ها در پوشه Downloads ذخیره شدند.');
+                    this.innerHTML = '<i class="fas fa-file-archive"></i> دانلود همه گزارشات';
+                    this.disabled = false;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

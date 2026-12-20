@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رادیودارو - مرکز تخصصی تصویربرداری سهند</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/rtl.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/hero.css" />
+    <link rel="stylesheet" href="css/components/cards.css" />
+    <link rel="stylesheet" href="css/components/forms.css" />
+    <link rel="stylesheet" href="css/components/modals.css" />
+    <link rel="stylesheet" href="css/components/animations.css" />
+    
+    <style>
+        /* ===== RADIO PHARMACY SPECIFIC ===== */
+        
+        /* ===== HERO ===== */
+        .radio-hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(135deg, #0A2647 0%, #1a3a5c 40%, #2C74B3 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .radio-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 180, 216, 0.08) 0%, transparent 70%);
+            animation: heroPulse 8s ease-in-out infinite;
+        }
+
+        .radio-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 60%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(72, 202, 228, 0.05) 0%, transparent 70%);
+            animation: heroPulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes heroPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+            50% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+        }
+
+        .radio-hero .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .radio-hero-content h1 {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .radio-hero-content h1 span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .radio-hero-content .subtitle {
+            font-size: 20px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .radio-hero-content p {
+            opacity: 0.8;
+            font-size: 18px;
+            margin-bottom: 24px;
+            max-width: 500px;
+        }
+
+        .radio-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(212, 168, 83, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 168, 83, 0.3);
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            font-size: 16px;
+            color: var(--accent-gold);
+            margin-bottom: 24px;
+            animation: shimmerBadge 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmerBadge {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 168, 83, 0.1); }
+            50% { box-shadow: 0 0 40px rgba(212, 168, 83, 0.2); }
+        }
+
+        .radio-hero-badge i {
+            font-size: 20px;
+        }
+
+        .radio-hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .radio-hero-image .placeholder {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .radio-hero-image .placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .radio-hero-image .placeholder .overlay-icon {
+            position: absolute;
+            font-size: 80px;
+            color: rgba(0, 180, 216, 0.15);
+            animation: floatDevice 6s ease-in-out infinite;
+        }
+
+        @keyframes floatDevice {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .radio-hero-image .placeholder .label {
+            position: absolute;
+            bottom: 24px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            color: white;
+        }
+
+        /* ===== STATS ===== */
+        .radio-stats {
+            padding: 60px 0;
+            background: var(--bg-light);
+        }
+
+        .radio-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .radio-stat-card {
+            background: var(--bg-white);
+            padding: 32px 24px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border-top: 4px solid var(--accent-cyan);
+        }
+
+        .radio-stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .radio-stat-number {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            margin-bottom: 4px;
+        }
+
+        .radio-stat-label {
+            color: var(--text-gray);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ===== SERVICES ===== */
+        .radio-services {
+            padding: 80px 0;
+            background: var(--bg-white);
+        }
+
+        .radio-services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .radio-service-card {
+            background: var(--bg-white);
+            padding: 32px 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .radio-service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .radio-service-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.1), rgba(72, 202, 228, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--accent-cyan);
+        }
+
+        .radio-service-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .radio-service-card p {
+            color: var(--text-gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .radio-service-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(212, 168, 83, 0.15);
+            color: var(--accent-gold);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* ===== FEATURES ===== */
+        .radio-features {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .radio-features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .radio-feature {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 24px;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .radio-feature:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .radio-feature-icon {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .radio-feature-content h4 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .radio-feature-content p {
+            color: var(--text-gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ===== TIMELINE ===== */
+        .radio-timeline {
+            padding: 80px 0;
+            background: var(--bg-white);
+        }
+
+        .radio-timeline .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .radio-timeline .timeline::before {
+            content: '';
+            position: absolute;
+            right: 50%;
+            transform: translateX(50%);
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-teal));
+        }
+
+        .radio-timeline .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .radio-timeline .timeline-item:nth-child(odd) .timeline-content {
+            text-align: left;
+            padding-right: 40px;
+        }
+
+        .radio-timeline .timeline-item:nth-child(even) .timeline-content {
+            text-align: right;
+            padding-left: 40px;
+            grid-column: 2;
+        }
+
+        .radio-timeline .timeline-year {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+            background: var(--bg-white);
+            padding: 8px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            border: 2px solid var(--accent-cyan);
+        }
+
+        .radio-timeline .timeline-item:nth-child(odd) .timeline-year {
+            grid-column: 1;
+        }
+
+        .radio-timeline .timeline-item:nth-child(even) .timeline-year {
+            grid-column: 2;
+        }
+
+        .radio-timeline .timeline-content {
+            background: var(--bg-white);
+            padding: 20px 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            border-right: 4px solid var(--accent-cyan);
+        }
+
+        .radio-timeline .timeline-content h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: var(--accent-cyan);
+        }
+
+        .radio-timeline .timeline-content p {
+            color: var(--text-gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .radio-timeline .timeline-badge {
+            display: inline-block;
+            padding: 2px 14px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        /* ===== EQUIPMENT ===== */
+        .radio-equipment {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .radio-equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .radio-equip-card {
+            background: var(--bg-white);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .radio-equip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .radio-equip-card .image {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .radio-equip-card .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .radio-equip-info h4 {
+            font-size: 17px;
+            margin-bottom: 2px;
+        }
+
+        .radio-equip-info p {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .radio-equip-info .spec {
+            display: inline-block;
+            padding: 2px 10px;
+            background: rgba(0, 180, 216, 0.08);
+            color: var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            margin: 2px 4px 2px 0;
+        }
+
+        /* ===== RADIO CTA ===== */
+        .radio-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            color: white;
+            text-align: center;
+        }
+
+        .radio-cta h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .radio-cta h2 span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .radio-cta p {
+            opacity: 0.8;
+            margin-bottom: 24px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .radio-cta .btn-primary {
+            font-size: 18px;
+            padding: 16px 40px;
+        }
+
+        .radio-cta .btn-secondary {
+            border-color: rgba(255,255,255,0.3);
+            color: white;
+        }
+
+        .radio-cta .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .radio-hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .radio-hero-content p {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .radio-hero-badge {
+                justify-content: center;
+            }
+            
+            .radio-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .radio-services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .radio-features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .radio-timeline .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .radio-timeline .timeline-item:nth-child(even) .timeline-content {
+                grid-column: 1;
+                text-align: right;
+                padding-left: 0;
+            }
+            
+            .radio-timeline .timeline-item:nth-child(odd) .timeline-content {
+                text-align: right;
+                padding-right: 0;
+            }
+            
+            .radio-timeline .timeline-item:nth-child(even) .timeline-year {
+                grid-column: 1;
+            }
+            
+            .radio-timeline .timeline::before {
+                right: 0;
+            }
+            
+            .radio-equipment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .radio-hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .radio-hero .container {
+                gap: 30px;
+            }
+            
+            .radio-stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .radio-services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .radio-stat-number {
+                font-size: 30px;
+            }
+            
+            .radio-equip-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .radio-cta h2 {
+                font-size: 28px;
+            }
+            
+            .radio-hero-image .placeholder {
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .radio-stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .radio-hero-content h1 {
+                font-size: 26px;
+            }
+            
+            .radio-hero-badge {
+                font-size: 13px;
+                padding: 8px 16px;
+            }
+            
+            .radio-feature {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .radio-cta .btn-primary,
+            .radio-cta .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">سهند</div>
+                <div class="logo-text">
+                    مرکز تصویربرداری سهند
+                    <span>پیشرو در تصویربرداری پزشکی</span>
+                </div>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="equipment.html">دستگاه‌ها</a></li>
+                <li><a href="branches.html">مراکز</a></li>
+                <li><a href="services.html">خدمات</a></li>
+                <li><a href="radio-pharmacy.html" class="radio-link active">⚛️ رادیودارو</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+                <li><a href="portal.html">پورتال بیماران</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تغییر حالت تاریک">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="appointment.html" class="btn-appointment">
+                    <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="منو">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== RADIO HERO ===== -->
+        <section class="radio-hero">
+            <div class="container">
+                <div class="radio-hero-content">
+                    <div class="radio-hero-badge">
+                        <i class="fas fa-star"></i>
+                        تنها مرکز تخصصی رادیودارو در کشور
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h1>
+                        رادیودارو و<br />
+                        <span>طب هسته‌ای</span>
+                    </h1>
+                    <span class="subtitle">پیشرفته‌ترین خدمات تشخیصی و درمانی</span>
+                    <p>
+                        تنها مرکز تخصصی رادیودارو در ایران با به‌روزترین تجهیزات 
+                        و کادر مجرب، ارائه‌دهنده خدمات تشخیصی و درمانی در حوزه طب هسته‌ای
+                    </p>
+                    <div class="hero-actions">
+                        <a href="appointment.html" class="btn-primary">
+                            <i class="fas fa-calendar-check"></i> نوبت‌دهی تخصصی
+                        </a>
+                        <a href="#radio-services" class="btn-secondary" style="border-color:rgba(255,255,255,0.3);color:white;">
+                            <i class="fas fa-arrow-down"></i> مشاهده خدمات
+                        </a>
+                    </div>
+                </div>
+                <div class="radio-hero-image">
+                    <div class="placeholder">
+                        <img src="assets/images/radio/radio-hero.jpg" alt="رادیودارو و طب هسته‌ای سهند" />
+                        <div class="overlay-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <div class="label">⚛️ پیشرفته‌ترین تجهیزات رادیودارو</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RADIO STATS ===== -->
+        <section class="radio-stats">
+            <div class="radio-stats-grid">
+                <div class="radio-stat-card">
+                    <div class="radio-stat-number">۱</div>
+                    <div class="radio-stat-label">تنها مرکز تخصصی رادیودارو در کشور</div>
+                </div>
+                <div class="radio-stat-card">
+                    <div class="radio-stat-number">۱۵+</div>
+                    <div class="radio-stat-label">نوع رادیوداروی تولیدی</div>
+                </div>
+                <div class="radio-stat-card">
+                    <div class="radio-stat-number">۱۰۰۰+</div>
+                    <div class="radio-stat-label">بیمار درمان‌شده سالانه</div>
+                </div>
+                <div class="radio-stat-card">
+                    <div class="radio-stat-number">۹۸%</div>
+                    <div class="radio-stat-label">دقت تشخیصی</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RADIO SERVICES ===== -->
+        <section class="radio-services" id="radio-services">
+            <div class="container">
+                <div class="section-header">
+                    <h2>خدمات تخصصی رادیودارو</h2>
+                    <p>کامل‌ترین پکیج خدمات تشخیصی و درمانی با رادیودارو</p>
+                </div>
+                <div class="radio-services-grid">
+                    <div class="radio-service-card">
+                        <div class="radio-service-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>اسکن قلب (MPI)</h3>
+                        <p>بررسی جریان خون قلب و تشخیص بیماری‌های عروق کرونر با استفاده از رادیوداروهای تخصصی</p>
+                        <span class="radio-service-tag">⭐ تخصصی</span>
+                    </div>
+                    <div class="radio-service-card">
+                        <div class="radio-service-icon">
+                            <i class="fas fa-bone"></i>
+                        </div>
+                        <h3>اسکن استخوان</h3>
+                        <p>تشخیص دقیق سرطان‌های استخوانی، عفونت‌ها و شکستگی‌های پنهان با رادیودارو</p>
+                        <span class="radio-service-tag">دقیق</span>
+                    </div>
+                    <div class="radio-service-card">
+                        <div class="radio-service-icon">
+                            <i class="fas fa-thyroid"></i>
+                        </div>
+                        <h3>اسکن تیروئید</h3>
+                        <p>بررسی عملکرد تیروئید، تشخیص گره‌ها و سرطان تیروئید با رادیودارو ید-۱۳۱</p>
+                        <span class="radio-service-tag">تخصصی</span>
+                    </div>
+                    <div class="radio-service-card">
+                        <div class="radio-service-icon">
+                            <i class="fas fa-kidney"></i>
+                        </div>
+                        <h3>اسکن کلیه</h3>
+                        <p>بررسی عملکرد کلیه‌ها، تشخیص انسداد و ارزیابی پیوند کلیه</p>
+                        <span class="radio-service-tag">پیشرفته</span>
+                    </div>
+                    <div class="radio-service-card">
+                        <div class="radio-service-icon">
+                            <i class="fas fa-lungs"></i>
+                        </div>
+                        <h3>اسکن ریه (V/Q)</h3>
+                        <p>تشخیص آمبولی ریه و بررسی عملکرد ریه‌ها با رادیودارو</p>
+                        <span class="radio-service-tag">حیاتی</span>
+                    </div>
+                    <div class="radio-service-card">
+                        <div class="radio-service-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>اسکن مغز (SPECT)</h3>
+                        <p>بررسی جریان خون مغزی، تشخیص صرع و اختلالات عصبی</p>
+                        <span class="radio-service-tag">پیشرفته</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RADIO FEATURES ===== -->
+        <section class="radio-features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>چرا رادیوداروی سهند؟</h2>
+                    <p>مزیت‌های رقابتی که ما را تنها مرکز تخصصی رادیودارو در کشور کرده است</p>
+                </div>
+                <div class="radio-features-grid">
+                    <div class="radio-feature">
+                        <div class="radio-feature-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="radio-feature-content">
+                            <h4>تولید رادیودارو در مرکز</h4>
+                            <p>تولید رادیوداروهای با کیفیت بالا در خود مرکز با رعایت استانداردهای بین‌المللی GMP</p>
+                        </div>
+                    </div>
+                    <div class="radio-feature">
+                        <div class="radio-feature-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="radio-feature-content">
+                            <h4>کادر فوق‌تخصصی</h4>
+                            <p>متخصصین طب هسته‌ای با بیش از ۲۰ سال سابقه و تجربه بین‌المللی</p>
+                        </div>
+                    </div>
+                    <div class="radio-feature">
+                        <div class="radio-feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="radio-feature-content">
+                            <h4>ایمنی و دقت بالا</h4>
+                            <p>پایین‌ترین دوز اشعه با بالاترین کیفیت تصویربرداری و تشخیص</p>
+                        </div>
+                    </div>
+                    <div class="radio-feature">
+                        <div class="radio-feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="radio-feature-content">
+                            <h4>گزارش‌دهی سریع</h4>
+                            <p>دریافت گزارش تخصصی در کمتر از ۲۴ ساعت با تفسیر کامل</p>
+                        </div>
+                    </div>
+                    <div class="radio-feature">
+                        <div class="radio-feature-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="radio-feature-content">
+                            <h4>پیشرفته‌ترین تجهیزات</h4>
+                            <p>دستگاه‌های SPECT/CT و PET/CT با بالاترین دقت و کیفیت</p>
+                        </div>
+                    </div>
+                    <div class="radio-feature">
+                        <div class="radio-feature-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="radio-feature-content">
+                            <h4>مراقبت کامل بیمار</h4>
+                            <p>مشاوره قبل و بعد از اسکن، همراهی و مراقبت کامل از بیمار</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RADIO TIMELINE ===== -->
+        <section class="radio-timeline">
+            <div class="container">
+                <div class="section-header">
+                    <h2>تاریخچه رادیودارو در سهند</h2>
+                    <p>نقاط عطف در مسیر تخصصی‌ترین مرکز رادیودارو</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">۱۳۹۸</div>
+                        <div class="timeline-content">
+                            <h3>تأسیس بخش رادیودارو</h3>
+                            <p>راه‌اندازی بخش تخصصی رادیودارو با هدف ارائه خدمات تشخیصی و درمانی پیشرفته</p>
+                            <span class="timeline-badge">شروع</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">۱۳۹۹</div>
+                        <div class="timeline-content">
+                            <h3>اولین تولید رادیودارو</h3>
+                            <p>تولید اولین رادیوداروی اختصاصی در کشور با همکاری متخصصین هسته‌ای</p>
+                            <span class="timeline-badge">افتخار ملی</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">۱۴۰۰</div>
+                        <div class="timeline-content">
+                            <h3>راه‌اندازی PET/CT</h3>
+                            <p>نصب پیشرفته‌ترین دستگاه PET/CT برای تشخیص دقیق‌تر سرطان‌ها</p>
+                            <span class="timeline-badge">پیشرفت</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">۱۴۰۱</div>
+                        <div class="timeline-content">
+                            <h3>تنها مرکز تخصصی رادیودارو</h3>
+                            <p>شناخته شدن به‌عنوان تنها مرکز تخصصی رادیودارو در ایران</p>
+                            <span class="timeline-badge">⭐ ویژه</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">۱۴۰۲</div>
+                        <div class="timeline-content">
+                            <h3>توسعه خدمات درمانی</h3>
+                            <p>ارائه خدمات درمانی با رادیودارو برای بیماری‌های تیروئید و سرطان</p>
+                            <span class="timeline-badge">توسعه</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RADIO EQUIPMENT ===== -->
+        <section class="radio-equipment">
+            <div class="container">
+                <div class="section-header">
+                    <h2>تجهیزات پیشرفته رادیودارو</h2>
+                    <p>به‌روزترین تکنولوژی‌های طب هسته‌ای در اختیار شما</p>
+                </div>
+                <div class="radio-equipment-grid">
+                    <div class="radio-equip-card">
+                        <div class="image">
+                            <img src="assets/images/radio/pet-ct.jpg" alt="دستگاه PET/CT" />
+                        </div>
+                        <div class="radio-equip-info">
+                            <h4>PET/CT</h4>
+                            <p>پیشرفته‌ترین دستگاه تصویربرداری متابولیک</p>
+                            <div>
+                                <span class="spec">دقت بالا</span>
+                                <span class="spec">تشخیص سرطان</span>
+                                <span class="spec">متابولیک</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="radio-equip-card">
+                        <div class="image">
+                            <img src="assets/images/radio/spect-ct.jpg" alt="دستگاه SPECT/CT" />
+                        </div>
+                        <div class="radio-equip-info">
+                            <h4>SPECT/CT</h4>
+                            <p>تصویربرداری هسته‌ای با دقت بالا</p>
+                            <div>
+                                <span class="spec">قلب</span>
+                                <span class="spec">استخوان</span>
+                                <span class="spec">تیروئید</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="radio-equip-card">
+                        <div class="image">
+                            <img src="assets/images/radio/radio-lab.jpg" alt="آزمایشگاه رادیودارو" />
+                        </div>
+                        <div class="radio-equip-info">
+                            <h4>رادیوداروسازی</h4>
+                            <p>تولید رادیوداروهای اختصاصی در مرکز</p>
+                            <div>
+                                <span class="spec">GMP</span>
+                                <span class="spec">استاندارد</span>
+                                <span class="spec">کیفی</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="radio-equip-card">
+                        <div class="image">
+                            <img src="assets/images/radio/radio-procedure.jpg" alt="روش انجام اسکن" />
+                        </div>
+                        <div class="radio-equip-info">
+                            <h4>سیستم‌های پیشرفته</h4>
+                            <p>تجهیزات کامل برای انجام انواع اسکن‌های هسته‌ای</p>
+                            <div>
+                                <span class="spec">دقیق</span>
+                                <span class="spec">سریع</span>
+                                <span class="spec">ایمن</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RADIO CTA ===== -->
+        <section class="radio-cta">
+            <div class="container">
+                <h2>آماده‌اید از <span>پیشرفته‌ترین</span> خدمات رادیودارو استفاده کنید؟</h2>
+                <p>
+                    تنها مرکز تخصصی رادیودارو در ایران با به‌روزترین تجهیزات و کادر فوق‌تخصصی
+                </p>
+                <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                    <a href="appointment.html" class="btn-primary">
+                        <i class="fas fa-calendar-check"></i> نوبت‌دهی تخصصی
+                    </a>
+                    <a href="contact.html" class="btn-secondary">
+                        <i class="fas fa-headset"></i> مشاوره رایگان
+                    </a>
+                    <a href="equipment.html" class="btn-secondary">
+                        <i class="fas fa-microscope"></i> مشاهده تجهیزات
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon">سهند</div>
+                        <div class="logo-text">
+                            مرکز تصویربرداری سهند
+                            <span>پیشرو در تصویربرداری پزشکی</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        اولین و تنها مرکز دارای دستگاه CT Angio 128-Slice و تخصصی‌ترین مرکز رادیودارو در ایران
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-aparat"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">صفحه اصلی</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="equipment.html">دستگاه‌ها</a></li>
+                        <li><a href="branches.html">مراکز</a></li>
+                        <li><a href="services.html">خدمات</a></li>
+                        <li><a href="radio-pharmacy.html">⚛️ رادیودارو</a></li>
+                        <li><a href="contact.html">تماس با ما</a></li>
+                        <li><a href="portal.html">پورتال بیماران</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>خدمات ما</h4>
+                    <ul>
+                        <li><a href="services.html#cardiology">قلب و عروق</a></li>
+                        <li><a href="services.html#neurology">مغز و اعصاب</a></li>
+                        <li><a href="services.html#musculoskeletal">اسکلتی-عضلانی</a></li>
+                        <li><a href="services.html#abdomen">شکم و لگن</a></li>
+                        <li><a href="radio-pharmacy.html">⚛️ رادیودارو</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>اطلاعات تماس</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</li>
+                        <li><i class="fas fa-mobile-alt"></i> ۰۹۱۲-۱۲۳۴۵۶۷</li>
+                        <li><i class="fas fa-envelope"></i> info@sahandimaging.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> تهران، خیابان ولیعصر، بالاتر از میدان ونک</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۲ مرکز تخصصی تصویربرداری پزشکی سهند. تمامی حقوق محفوظ است.</p>
+                <div class="footer-trust">
+                    <img src="assets/images/icons/trust-1.png" alt="نماد اعتماد" />
+                    <img src="assets/images/icons/trust-2.png" alt="نماد سامان‌دهی" />
+                    <img src="assets/images/icons/trust-3.png" alt="نماد وزارت بهداشت" />
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="js/mock-data.js"></script>
+    <script src="js/counter.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/form-handlers.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

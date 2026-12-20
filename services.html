@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خدمات تخصصی - مرکز تصویربرداری سهند</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <style>
+        /* ===== SERVICES SPECIFIC ===== */
+        .service-detail-section {
+            padding: 80px 0;
+            background: var(--bg-white);
+        }
+
+        .service-detail-section:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        .service-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .service-detail-grid.reverse {
+            direction: rtl;
+        }
+
+        .service-detail-grid.reverse > * {
+            direction: ltr;
+        }
+
+        .service-detail-grid.reverse .service-text {
+            direction: rtl;
+        }
+
+        .service-image-placeholder {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            padding: 60px;
+            border-radius: var(--radius-xl);
+            text-align: center;
+            color: white;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-image-placeholder i {
+            font-size: 72px;
+            opacity: 0.3;
+            margin-bottom: 16px;
+        }
+
+        .service-image-placeholder h4 {
+            font-size: 20px;
+            opacity: 0.7;
+        }
+
+        .service-text h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .service-text .service-subtitle {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .service-text p {
+            color: var(--text-gray);
+            line-height: 2;
+            margin-bottom: 16px;
+        }
+
+        .service-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .service-features li i {
+            color: var(--accent-cyan);
+        }
+
+        .service-badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .service-badge-list .badge {
+            padding: 4px 16px;
+            background: rgba(0, 180, 216, 0.08);
+            color: var(--accent-cyan);
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .service-badge-list .badge.gold {
+            background: rgba(212, 168, 83, 0.15);
+            color: var(--accent-gold);
+        }
+
+        /* Preparation Guide */
+        .preparation-section {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .preparation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .preparation-card {
+            background: var(--bg-white);
+            padding: 32px 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            border-right: 4px solid var(--accent-cyan);
+            transition: var(--transition);
+        }
+
+        .preparation-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .preparation-card .icon {
+            font-size: 32px;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+        }
+
+        .preparation-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .preparation-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .preparation-card ul li {
+            padding: 4px 0;
+            color: var(--text-gray);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preparation-card ul li i {
+            color: var(--accent-cyan);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .service-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .service-features {
+                grid-template-columns: 1fr;
+            }
+            .service-text h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">سهند</div>
+                <div class="logo-text">
+                    مرکز تصویربرداری سهند
+                    <span>پیشرو در تصویربرداری پزشکی</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="about.html">درباره ما</a></li>
+                <li><a href="equipment.html">دستگاه‌ها</a></li>
+                <li><a href="branches.html">مراکز</a></li>
+                <li><a href="services.html" class="active">خدمات</a></li>
+                <li><a href="contact.html">تماس با ما</a></li>
+                <li><a href="portal.html">پورتال بیماران</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="appointment.html" class="btn-appointment">
+                    <i class="fas fa-calendar-check"></i> نوبت‌دهی
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="page-hero-content">
+                <h1>خدمات تخصصی تصویربرداری</h1>
+                <p>پوشش کامل تمام مدالیته‌های تصویربرداری با پیشرفته‌ترین تجهیزات</p>
+            </div>
+        </section>
+
+        <!-- Service: Cardiology -->
+        <section class="service-detail-section" id="cardiology">
+            <div class="service-detail-grid">
+                <div class="service-image-placeholder">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>قلب و عروق</h4>
+                    <p style="opacity:0.6;font-size:14px;">تصویربرداری تخصصی قلب</p>
+                </div>
+                <div class="service-text">
+                    <span class="service-subtitle">🫀 تخصصی ترین خدمات</span>
+                    <h2>قلب و عروق</h2>
+                    <p>
+                        مرکز سهند با بهره‌گیری از پیشرفته‌ترین تجهیزات تصویربرداری، 
+                        خدمات کامل تشخیصی در حوزه قلب و عروق را ارائه می‌دهد.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> CT Angio قلب (اولین در ایران)</li>
+                        <li><i class="fas fa-check-circle"></i> آنژیوگرافی غیرتهاجمی</li>
+                        <li><i class="fas fa-check-circle"></i> اکوکاردیوگرافی</li>
+                        <li><i class="fas fa-check-circle"></i> تشخیص گرفتگی عروق</li>
+                        <li><i class="fas fa-check-circle"></i> بررسی آنوریسم</li>
+                        <li><i class="fas fa-check-circle"></i> بیماری‌های مادرزادی قلب</li>
+                    </ul>
+                    <div class="service-badge-list">
+                        <span class="badge gold">⭐ اولین در ایران</span>
+                        <span class="badge">CT Angio</span>
+                        <span class="badge">دقت ۹۸٪</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service: Neurology -->
+        <section class="service-detail-section" id="neurology">
+            <div class="service-detail-grid reverse">
+                <div class="service-text">
+                    <span class="service-subtitle">🧠 دقیق‌ترین تشخیص‌ها</span>
+                    <h2>مغز و اعصاب</h2>
+                    <p>
+                        با پیشرفته‌ترین دستگاه‌های MRI و CT اسکن، تشخیص بیماری‌های مغزی 
+                        و عصبی را با بالاترین دقت ممکن انجام می‌دهیم.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> MRI مغز با کنتراست</li>
+                        <li><i class="fas fa-check-circle"></i> CT اسکن مغز</li>
+                        <li><i class="fas fa-check-circle"></i> آنژیوگرافی مغزی</li>
+                        <li><i class="fas fa-check-circle"></i> تشخیص تومورهای مغزی</li>
+                        <li><i class="fas fa-check-circle"></i> تشخیص سکته مغزی</li>
+                        <li><i class="fas fa-check-circle"></i> بررسی MS و صرع</li>
+                    </ul>
+                    <div class="service-badge-list">
+                        <span class="badge">MRI 3T</span>
+                        <span class="badge gold">AI تشخیص سکته</span>
+                    </div>
+                </div>
+                <div class="service-image-placeholder">
+                    <i class="fas fa-brain"></i>
+                    <h4>مغز و اعصاب</h4>
+                    <p style="opacity:0.6;font-size:14px;">تصویربرداری تخصصی مغز</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service: Musculoskeletal -->
+        <section class="service-detail-section" id="musculoskeletal">
+            <div class="service-detail-grid">
+                <div class="service-image-placeholder">
+                    <i class="fas fa-bone"></i>
+                    <h4>اسکلتی-عضلانی</h4>
+                    <p style="opacity:0.6;font-size:14px;">تصویربرداری استخوان و مفاصل</p>
+                </div>
+                <div class="service-text">
+                    <span class="service-subtitle">🦴 دقیق‌ترین تصاویر</span>
+                    <h2>اسکلتی-عضلانی</h2>
+                    <p>
+                        تشخیص آسیب‌های اسکلتی، آرتروز، تومورهای استخوانی و بیماری‌های 
+                        مفصلی با استفاده از MRI و CT اسکن پیشرفته.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> MRI اسکلتی-عضلانی</li>
+                        <li><i class="fas fa-check-circle"></i> CT اسکن استخوان</li>
+                        <li><i class="fas fa-check-circle"></i> دانسیتومتری استخوان (DEXA)</li>
+                        <li><i class="fas fa-check-circle"></i> تشخیص شکستگی‌های پیچیده</li>
+                        <li><i class="fas fa-check-circle"></i> بررسی آرتروز و دیسک کمر</li>
+                        <li><i class="fas fa-check-circle"></i> تومورهای استخوانی</li>
+                    </ul>
+                    <div class="service-badge-list">
+                        <span class="badge">دقیق</span>
+                        <span class="badge">کم‌دوز</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service: Abdomen -->
+        <section class="service-detail-section" id="abdomen">
+            <div class="service-detail-grid reverse">
+                <div class="service-text">
+                    <span class="service-subtitle">🔬 کامل‌ترین بررسی</span>
+                    <h2>شکم و لگن</h2>
+                    <p>
+                        تشخیص دقیق بیماری‌های شکمی، کلیوی، کبدی و لگنی با استفاده از 
+                        تکنولوژی‌های پیشرفته تصویربرداری.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> CT اسکن شکم و لگن</li>
+                        <li><i class="fas fa-check-circle"></i> MRI شکم و لگن</li>
+                        <li><i class="fas fa-check-circle"></i> سونوگرافی شکم و لگن</li>
+                        <li><i class="fas fa-check-circle"></i> تشخیص سنگ کلیه</li>
+                        <li><i class="fas fa-check-circle"></i> بررسی تومورهای شکمی</li>
+                        <li><i class="fas fa-check-circle"></i> کیست و توده‌های لگنی</li>
+                    </ul>
+                    <div class="service-badge-list">
+                        <span class="badge">کامل</span>
+                        <span class="badge">غیرتهاجمی</span>
+                    </div>
+                </div>
+                <div class="service-image-placeholder">
+                    <i class="fas fa-stomach"></i>
+                    <h4>شکم و لگن</h4>
+                    <p style="opacity:0.6;font-size:14px;">تصویربرداری شکم و لگن</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service: Women's Health -->
+        <section class="service-detail-section" id="womens-health">
+            <div class="service-detail-grid">
+                <div class="service-image-placeholder">
+                    <i class="fas fa-female"></i>
+                    <h4>زنان و زایمان</h4>
+                    <p style="opacity:0.6;font-size:14px;">خدمات تخصصی بانوان</p>
+                </div>
+                <div class="service-text">
+                    <span class="service-subtitle">👩 تخصصی بانوان</span>
+                    <h2>زنان و زایمان</h2>
+                    <p>
+                        ارائه خدمات تصویربرداری تخصصی برای بانوان با کمترین دوز اشعه 
+                        و بالاترین دقت تشخیصی.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check-circle"></i> ماموگرافی دیجیتال</li>
+                        <li><i class="fas fa-check-circle"></i> سونوگرافی زنان</li>
+                        <li><i class="fas fa-check-circle"></i> دانسیتومتری استخوان</li>
+                        <li><i class="fas fa-check-circle"></i> غربالگری سرطان پستان</li>
+                        <li><i class="fas fa-check-circle"></i> تشخیص فیبروم و کیست</li>
+                        <li><i class="fas fa-check-circle"></i> بررسی پوکی استخوان</li>
+                    </ul>
+                    <div class="service-badge-list">
+                        <span class="badge">ماموگرافی دیجیتال</span>
+                        <span class="badge gold">کم‌دوز</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preparation Guide -->
+        <section class="preparation-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>آماده‌سازی قبل از تصویربرداری</h2>
+                    <p>راهنمای کامل برای هر نوع تصویربرداری</p>
+                </div>
+                <div class="preparation-grid">
+                    <div class="preparation-card">
+                        <div class="icon"><i class="fas fa-microscope"></i></div>
+                        <h4>CT Angio</h4>
+                        <ul>
+                            <li><i class="fas fa-circle"></i> ناشتا بودن به مدت ۴ ساعت</li>
+                            <li><i class="fas fa-circle"></i> اطلاع از آلرژی به ید</li>
+                            <li><i class="fas fa-circle"></i> مصرف داروهای قلبی طبق دستور</li>
+                            <li><i class="fas fa-circle"></i> همراه داشتن مدارک پزشکی</li>
+                        </ul>
+                    </div>
+                    <div class="preparation-card">
+                        <div class="icon"><i class="fas fa-magnet"></i></div>
+                        <h4>MRI</h4>
+                        <ul>
+                            <li><i class="fas fa-circle"></i> حذف اشیاء فلزی</li>
+                            <li><i class="fas fa-circle"></i> اطلاع از وسایل کاشته‌شده</li>
+                            <li><i class="fas fa-circle"></i> ناشتا بودن ۴ ساعت قبل</li>
+                            <li><i class="fas fa-circle"></i> لباس راحتی بدون زیپ</li>
+                        </ul>
+                    </div>
+                    <div class="preparation-card">
+                        <div class="icon"><i class="fas fa-x-ray"></i></div>
+                        <h4>CT اسکن</h4>
+                        <ul>
+                            <li><i class="fas fa-circle"></i> ناشتا بودن ۴ ساعت</li>
+                            <li><i class="fas fa-circle"></i> اطلاع از بارداری</li>
+                            <li><i class="fas fa-circle"></i> مصرف مایعات قبل</li>
+                            <li><i class="fas fa-circle"></i> حذف اشیاء فلزی</li>
+                        </ul>
+                    </div>
+                    <div class="preparation-card">
+                        <div class="icon"><i class="fas fa-wave-square"></i></div>
+                        <h4>سونوگرافی</h4>
+                        <ul>
+                            <li><i class="fas fa-circle"></i> ناشتا بودن ۶ ساعت (شکم)</li>
+                            <li><i class="fas fa-circle"></i> پر بودن مثانه (لگن)</li>
+                            <li><i class="fas fa-circle"></i> لباس راحتی</li>
+                            <li><i class="fas fa-circle"></i> همراه داشتن نوار سونوگرافی قبلی</li>
+                        </ul>
+                    </div>
+                    <div class="preparation-card">
+                        <div class="icon"><i class="fas fa-female"></i></div>
+                        <h4>ماموگرافی</h4>
+                        <ul>
+                            <li><i class="fas fa-circle"></i> زمان مناسب در سیکل قاعدگی</li>
+                            <li><i class="fas fa-circle"></i> عدم استفاده از دئودورانت</li>
+                            <li><i class="fas fa-circle"></i> لباس دو تکه</li>
+                            <li><i class="fas fa-circle"></i> همراه داشتن ماموگرافی قبلی</li>
+                        </ul>
+                    </div>
+                    <div class="preparation-card">
+                        <div class="icon"><i class="fas fa-bone"></i></div>
+                        <h4>دانسیتومتری</h4>
+                        <ul>
+                            <li><i class="fas fa-circle"></i> عدم مصرف مکمل کلسیم ۲۴ ساعت قبل</li>
+                            <li><i class="fas fa-circle"></i> لباس راحتی بدون زیپ</li>
+                            <li><i class="fas fa-circle"></i> حذف اشیاء فلزی</li>
+                            <li><i class="fas fa-circle"></i> زمان حدود ۲۰ دقیقه</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI & Technology Section -->
+        <section class="ai-section" style="padding:80px 0;background:var(--bg-white);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>تشخیص با هوش مصنوعی</h2>
+                    <p>پیشرفته‌ترین فناوری‌های تشخیصی در خدمت شما</p>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1280px;margin:0 auto;padding:0 24px;">
+                    <div>
+                        <div style="background:linear-gradient(135deg,var(--primary-dark),var(--primary-blue));padding:60px;border-radius:var(--radius-xl);text-align:center;color:white;">
+                            <i class="fas fa-robot" style="font-size:64px;opacity:0.3;margin-bottom:16px;"></i>
+                            <h3 style="font-size:24px;margin-bottom:8px;">AI تشخیص سکته</h3>
+                            <p style="opacity:0.7;">تشخیص خودکار سکته مغزی در کمتر از ۳۰ ثانیه</p>
+                            <div style="margin-top:16px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                                <span style="background:rgba(46,213,115,0.2);padding:4px 16px;border-radius:var(--radius-full);font-size:13px;">✅ دقت ۹۵٪</span>
+                                <span style="background:rgba(46,213,115,0.2);padding:4px 16px;border-radius:var(--radius-full);font-size:13px;">⚡ سریع‌تر از پزشک</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="background:linear-gradient(135deg,var(--primary-medium),var(--primary-light));padding:60px;border-radius:var(--radius-xl);text-align:center;color:white;">
+                            <i class="fas fa-chart-line" style="font-size:64px;opacity:0.3;margin-bottom:16px;"></i>
+                            <h3 style="font-size:24px;margin-bottom:8px;">آنالیز هوشمند تصاویر</h3>
+                            <p style="opacity:0.7;">تشخیص خودکار ناهنجاری‌ها و ضایعات</p>
+                            <div style="margin-top:16px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                                <span style="background:rgba(46,213,115,0.2);padding:4px 16px;border-radius:var(--radius-full);font-size:13px;">🎯 دقت ۹۸٪</span>
+                                <span style="background:rgba(46,213,115,0.2);padding:4px 16px;border-radius:var(--radius-full);font-size:13px;">📊 گزارش خودکار</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <div class="logo-icon">سهند</div>
+                        <div class="logo-text">
+                            مرکز تصویربرداری سهند
+                            <span>پیشرو در تصویربرداری پزشکی</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">اولین و تنها مرکز دارای CT Angio 128-Slice در ایران</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-aparat"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>دسترسی سریع</h4>
+                    <ul>
+                        <li><a href="index.html">صفحه اصلی</a></li>
+                        <li><a href="about.html">درباره ما</a></li>
+                        <li><a href="equipment.html">دستگاه‌ها</a></li>
+                        <li><a href="branches.html">مراکز</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدمات</h4>
+                    <ul>
+                        <li><a href="services.html#cardiology">قلب و عروق</a></li>
+                        <li><a href="services.html#neurology">مغز و اعصاب</a></li>
+                        <li><a href="services.html#musculoskeletal">اسکلتی-عضلانی</a></li>
+                        <li><a href="services.html#abdomen">شکم و لگن</a></li>
+                        <li><a href="services.html#womens-health">زنان و زایمان</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>تماس با ما</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۲۲۳۳۴۴۵۵</li>
+                        <li><i class="fas fa-mobile-alt"></i> ۰۹۱۲-۱۲۳۴۵۶۷</li>
+                        <li><i class="fas fa-envelope"></i> info@sahandimaging.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> تهران، ولیعصر، ونک</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ۱۴۰۲ مرکز تخصصی تصویربرداری پزشکی سهند</p>
+                <div class="footer-trust">
+                    <span style="font-size:12px;opacity:0.5;">نماد اعتماد الکترونیکی</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
